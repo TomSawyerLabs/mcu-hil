@@ -114,4 +114,5 @@ HV needs CLK, because HVPP clocks XTAL1 through the GPCLK0 buffer (user OK'd, 20
   is the source, edits made there are not pulled back into the repo.
 - Tidier sheet layout (the generated placement is functional but sparse).
 - HR911130C LED colours, and its footprint against HanRun's drawing.
-- The DF40 footprint's pin-1 orientation against the CM4/CM5 mechanical drawings (layout step).
+- ~~The DF40 footprint's pin-1 orientation~~: placed from Raspberry Pi's CM4IO footprint, see
+  [v2-layout.md](v2-layout.md).

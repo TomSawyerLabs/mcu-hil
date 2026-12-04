@@ -185,7 +185,8 @@ class Project:
             (outdir / f"{sh.name}.kicad_sch").write_text(text, encoding="utf-8", newline="\n")
         root = self._root_file(sheet_pins)
         (outdir / f"{self.name}.kicad_sch").write_text(root, encoding="utf-8", newline="\n")
-        (outdir / f"{self.name}.kicad_pro").write_text(self._project_file(), encoding="utf-8", newline="\n")
+        pro = outdir / f"{self.name}.kicad_pro"
+        pro.write_text(self._project_file(pro), encoding="utf-8", newline="\n")
         if self.fp_lib_dir_rel:
             (outdir / "fp-lib-table").write_text(
                 "(fp_lib_table\n\t(version 7)\n\t(lib (name \"mcu-hil\") (type \"KiCad\") "
@@ -197,12 +198,13 @@ class Project:
                 f"(uri \"${{KIPRJMOD}}/{self.sym_lib_rel}\") (options \"\") (descr \"Project symbols\"))\n)\n",
                 encoding="utf-8", newline="\n")
 
-    def _project_file(self) -> str:
-        pro = {
-            "meta": {"filename": f"{self.name}.kicad_pro", "version": 3},
-            "sheets": [[self.root_uuid, "Root"]] + [
-                [stable_uuid(self.name, "sheet", sh.name), sh.title] for sh in self.sheets],
-        }
+    def _project_file(self, path: Path) -> str:
+        """The project file with this design's sheet list; everything else in it (board rules, settings
+        saved by KiCad) is kept."""
+        pro = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        pro.setdefault("meta", {"filename": f"{self.name}.kicad_pro", "version": 3})
+        pro["sheets"] = [[self.root_uuid, "Root"]] + [
+            [stable_uuid(self.name, "sheet", sh.name), sh.title] for sh in self.sheets]
         return json.dumps(pro, indent=2) + "\n"
 
     def _header(self, sh_uuid: str, title: str, paper: str, page: int):

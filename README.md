@@ -29,6 +29,10 @@ the [v2 pin map](docs/v2-pinmap.md), the [parts list](docs/v2-parts.md) and the
 The KiCad 10 projects are in `hw/carrier/` and `hw/hat/`. Their schematics are generated from
 [`tools/schgen/design.py`](tools/schgen/design.py) (`cd tools && python -m schgen`).
 
+The boards (`.kicad_pcb`) started from `cd tools && python -m pcbgen`, which lays out the outline, holes and
+interface parts and leaves the rest in a scratch area beside each board ([layout notes](docs/v2-layout.md)).
+The boards are edited in KiCad from here on; `pcbgen` won't replace an existing board without `--overwrite`.
+
 Optional blocks (crystal, crystal switch, clock override, Si5351, HV programming, microSD) are independent
 on/off options, listed in [`hw/options.toml`](hw/options.toml). Make the JLC BOM for any mix with
 `cd tools && python -m bom carrier --without SD,HV` (`--list` shows the options). It writes

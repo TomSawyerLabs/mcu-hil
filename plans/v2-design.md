@@ -123,10 +123,30 @@ work on arrival.
      2026-11-16 (user picked the browser viewer). KiCanvas reads KiCad 10 files fine (checked 2026-11-16).
      **Waiting on the user's schematic review.**
      Cosmetic follow-up: generated layout is sparse and power symbols on adjacent pins crowd each other.
-6. Layout: CM4/CM5 carrier first, then HAT.
+6. **(current, started 2026-12-04)** Layout. User (2026-12-04): "these need initial PCB layouts (outlines and
+   critical interface components placed), others can be in scratch areas outside the main outline".
+   - Done 2026-12-04: `tools/pcbgen` wrote both boards from KiCad's netlist (`docs/v2-layout.md`): outlines, holes,
+     DF40s (from Raspberry Pi's CM4IO footprint), HAT header, edge connectors, button and LEDs; the rest in a
+     scratch area per sheet. DRC with schematic parity clean apart from unrouted nets and silk warnings.
+     The boards are hand-edited from here on.
+   - Next: place the scratch parts (carrier first), fit check, route.
 7. DRC/ERC, JLC DFM check, BOM/CPL generation (`tools/bom`, see `plans/dynamic-bom.md`; BOM done, CPL after layout), order review with user.
 
 ## Findings / gotchas
+
+- **Layout generation (2026-12-04).** kicad-cli has no "update PCB from schematic", so `tools/pcbgen` writes the
+  board itself and lets `kicad-cli pcb upgrade --force` re-save it (a parse check). KiCad 10 boards name pad nets
+  directly (`(net "GND")`, no net table).
+  - Bottom footprints must be mirrored the way KiCad's own flip does it (about the footprint's x axis: y and angles
+    negated). Mirroring about the y axis gives the same copper, but DRC then flags every bottom part
+    `lib_footprint_mismatch`.
+  - Pad and text angles in a board file are absolute (footprint angle included); graphics are footprint-relative;
+    footprint zones are in board coordinates.
+  - `kicad-cli pcb export ipcd356` gives KiCad's own pad coordinates (0.0001 inch, y up, its own origin), which
+    is how the generator checks its placement math.
+  - Board design rules live in the `.kicad_pro`; schgen now keeps everything in it except the sheet list.
+- **SharedCopper can't add a board to a project uploaded without one** ("this project has no board (an import
+  cannot add one yet)"), so boards go up as new projects.
 
 - Part selection (2026-11-11):
   - **SN74AXC4T774 is 3.6 V max**, so it's unusable for 5 V AVRs. LVC2T45/LXC2T45 have no OE.
@@ -209,6 +229,8 @@ work on arrival.
 - [x] Schematic generator (`tools/schgen/`) and first full draft of both boards (2026-11-13).
 - [x] KiCad ERC (clean) and PDF export (user OK'd kicad-cli, 2026-11-13). kicad-cli writes `.kicad_prl`; now gitignored.
 - [ ] User review of the schematic.
+- [x] Initial layouts: outlines, interface parts placed, rest in scratch (`tools/pcbgen`, 2026-12-04).
+- [ ] Place the scratch parts and route (carrier first).
 - [ ] Fit check: CM connectors, RJ45, USB-C, microSD, MCU, USB switch and power meter on 55 × 40 mm (likely both sides).
 
 ## Open questions for the user
