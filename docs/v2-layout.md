@@ -9,6 +9,9 @@ They were made by [`tools/pcbgen`](../tools/pcbgen/__main__.py) from KiCad's own
 match the schematic the way "Update PCB from Schematic" would. From here the boards are edited in KiCad; to bring
 schematic changes in, use Update PCB from Schematic (F8).
 
+On SharedCopper (LAN only), board and schematic together: [carrier](https://sharedcopper.tomsawyerlabs.com/p/c8d170030a),
+[HAT](https://sharedcopper.tomsawyerlabs.com/p/506620dc87).
+
 Checks on the generated boards (kicad-cli 10.0.8, 2026-12-04):
 
 - DRC with schematic parity: no parity problems, no errors except the unrouted connections. The only warnings are
