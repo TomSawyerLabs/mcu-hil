@@ -241,6 +241,8 @@ def _prop(name: str, value: str, x: float, y: float, layer: str, uid: str, hide:
 
 def footprint_node(p: Placed, board: str) -> list:
     """The board footprint: library geometry transformed to p's side and angle, with nets and fields."""
+    UUID_ITEMS = {"pad", "property", "zone", "group", "image", "dimension", "fp_line", "fp_arc", "fp_circle",
+                  "fp_rect", "fp_poly", "fp_curve", "fp_text", "fp_text_box"}
     c = p.comp
     uid = lambda *k: stable_uuid(board, "fp", c.ref, *k)
     out = [Sym("footprint"), c.footprint, [Sym("layer"), "F.Cu"], [Sym("uuid"), uid()],
@@ -269,8 +271,10 @@ def footprint_node(p: Placed, board: str) -> list:
         if head == "pad":
             if c.pads.get(str(g[1])):
                 g.insert(_after(g, ("uuid",)), [Sym("net"), c.pads[str(g[1])]])
+        # Every item gets a uuid derived from its place in the footprint, so regenerating doesn't churn them.
+        if head in UUID_ITEMS:
             g[:] = [x for x in g if not (isinstance(x, list) and x and x[0] == "uuid")]
-            g.append([Sym("uuid"), uid("pad", str(g[1]), str(len(body)))])
+            g.append([Sym("uuid"), uid(str(head), str(g[1]) if head in ("pad", "property") else "", str(len(body)))])
         body.append(g)
     pads_left = set(c.pads) - {str(g[1]) for g in body if g[0] == "pad"}
     if pads_left:

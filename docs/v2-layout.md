@@ -22,8 +22,9 @@ Checks on the generated boards (kicad-cli 10.0.8, 2026-12-04):
 
 ## Carrier (CM4/CM5)
 
-- **Outline:** 40 × 55 mm, the module's own outline, drawn portrait as in Raspberry Pi's CM4IO footprint. Square
-  corners for now.
+- **Outline:** 40 × 55 mm, the module's own outline, drawn portrait as in Raspberry Pi's CM4IO footprint. 3 mm
+  corner radius, centred 3 mm in from each edge, as in Raspberry Pi's CM5 3D model
+  ([CM5 design files](https://rpltd.co/cm5-design-files); the datasheet drawings show the rounding but give no radius).
 - **Module side (top):** only the two DF40C connectors and the four M2.5 holes. Both are placed from Raspberry Pi's
   CM4IO footprint (`Raspberry-Pi-4-Compute-Module`): holes on a 33 × 48 mm grid, 3.5 mm in from the edges; module pin
   1 at (−2, −31.3) and pin 101 at (31.92, −31.3) from the bottom-left hole. J1 is module pins 1–100, J2 is 101–200

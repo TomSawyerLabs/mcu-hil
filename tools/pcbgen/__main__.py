@@ -26,7 +26,7 @@ def carrier() -> Board:
     pin 102 at (35, -31.3), pin 199 at (31.92, -11.7). J2's pins are numbered 1-100 for module pins 101-200.
     """
     b = Board("mcu-hil-carrier", "mcu-hil v2: CM4/CM5 carrier", HW / "carrier", HW / "carrier" / "mcu-hil-carrier.kicad_sch")
-    b.outline(40, 55)
+    b.outline(40, 55, r=3)  # CM4/CM5 corners: R3 centred 3 mm in (CM5 STEP model)
     ox, oy = 3.5, 51.5   # the footprint's origin (a mounting hole) on this board
 
     def cm(x: float, y: float) -> tuple[float, float]:
