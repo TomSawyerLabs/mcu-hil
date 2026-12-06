@@ -10,7 +10,9 @@ match the schematic the way "Update PCB from Schematic" would. From here the boa
 schematic changes in, use Update PCB from Schematic (F8).
 
 On SharedCopper (LAN only), board and schematic together: [carrier](https://sharedcopper.tomsawyerlabs.com/p/c8d170030a),
-[HAT](https://sharedcopper.tomsawyerlabs.com/p/506620dc87).
+[HAT](https://sharedcopper.tomsawyerlabs.com/p/506620dc87). SharedCopper mirrors each project to its own private
+GitHub repo (daily and after each named version): [mcu-hil-carrier-kicad](https://github.com/cinderblock/mcu-hil-carrier-kicad),
+[mcu-hil-hat-kicad](https://github.com/cinderblock/mcu-hil-hat-kicad). Edits made there do not flow back into this repo.
 
 Checks on the generated boards (kicad-cli 10.0.8, 2026-12-04):
 
