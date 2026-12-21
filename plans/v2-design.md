@@ -148,6 +148,26 @@ work on arrival.
   - `kicad-cli pcb export ipcd356` gives KiCad's own pad coordinates (0.0001 inch, y up, its own origin), which
     is how the generator checks its placement math.
   - Board design rules live in the `.kicad_pro`; schgen now keeps everything in it except the sheet list.
+- **Storage and low-profile Ethernet research (2026-12-20; proposal, waiting on the user's yes).** User: uSD must be
+  on the edge (done), maybe eMMC as a second placement option in the same spot, and the CM4-NANO's thinner RJ45.
+  - The NANO's jack (Waveshare CM4-NANO-B schematic and STEP): a sunken RJ45 **without** magnetics in a board cutout,
+    plus a separate 24-pin gigabit transformer (HULYN TGE-2401SR; not stocked at JLC). The jack is 16.1 × 15.8 × 9.8 mm:
+    7.9 mm above the board, 0.3 mm past it on the module side. No maker or part number is given for it.
+    The NANO uses the 3 mm-stack connector (DF40HC(3.0)).
+  - Similar jacks at JLC (sunken, shielded, with LEDs, 16.2 × 15.2 × 11.1 mm overall): SMD RCH RC01812 C708645 (1474),
+    through-hole Heling MJ88B-B011-RVL11-P C501462 (6567), RCH RC01835 C708648 (3864). **How deep they sink is not
+    confirmed**: LCSC's datasheets need a browser. Transformer: Pulse HX5008NLT C962544 (8480), 15.1 mm wide.
+  - The 1.5 mm stack has 0 mm clearance under the module (CM4 and CM5 datasheets), so nothing may come through to that
+    side, today's RJ45 and USB-C pins included. Taller: Amphenol 10164227-1004A1RLF C7435219 (318, $3.00 each, 4.0 mm
+    stack, 2.5 mm clearance; named in the CM5 datasheet; check that it mates with CM4), or DF40HC(3.0) C6932320 (71).
+  - eMMC only works with Lite modules, like the uSD. CM4 Lite and CM5 Lite bring out SD_DAT0-7 and SD_VDD_OVERRIDE
+    (1.8 V signalling). Parts: Samsung KLM4G1FETE 4 GB C500273 (2100, $16.35, 10 × 11 mm), KLM8G1GETF 8 GB C499918
+    (850, $17.59, 11.5 × 13 mm), KLMAG1JETD 16 GB C499919 (986, $19.60).
+  - Overlapping them: the 10 × 11 mm eMMC fits between the DM3AT slot's pads. The 11.5 × 13 mm ones fit across but stick
+    out about 0.3 mm past the edge unless the slot moves in. Balls must avoid the slot's no-pad zones, and the solder
+    stencil has to be made per build so the unfitted part's pads get no paste.
+- **The SharedCopper edits of 2026-12-15 to 2026-12-18** (25 PCB versions) were SolidWorks sync tests; the footprints and
+  drawing counts ended up the same as the 2026-12-10 upload.
 - **SharedCopper can't add a board to a project uploaded without one** ("this project has no board (an import
   cannot add one yet)"), so boards go up as new projects.
 

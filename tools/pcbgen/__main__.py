@@ -39,7 +39,9 @@ def carrier() -> Board:
     # 101-105, the top end of both connectors), microSD at the far edge.
     b.edge("J4", "B", front=(0, -1), edge="top", along=20)      # RJ45, between the top mounting holes
     b.edge("J3", "B", front=(0, 1), edge="right", along=12.3)   # USB-C: power in and rpiboot, clear of J2
-    b.edge("J5", "B", front=(0, 1), edge="bottom", along=20)    # microSD, card goes in from the bottom edge
+    # microSD: slot mouth 0.3 mm in from the bottom edge (copper clearance for its ground tabs). The footprint's
+    # fab outline includes the ejected card, which reaches 5.4 mm past the mouth (1.4 mm when pushed in).
+    b.edge("J5", "B", front=(0, 1), edge="bottom", along=20, overhang=5.1)
     b.at("SW1", "B", 4.6, 28)                                    # rpiboot button, left edge
     for i, ref in enumerate(("D6", "D7", "D8", "D4")):          # power, activity, status, DUT reset
         b.at(ref, "B", 1.6, 35 + 3.2 * i, 90)

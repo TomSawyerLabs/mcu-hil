@@ -3679,7 +3679,7 @@
 	(footprint "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"
 		(layer "B.Cu")
 		(uuid "0c39b8e4-d6d7-52e1-9005-1ce3b2eab13f")
-		(at 120 141.275 180)
+		(at 120 146.375 180)
 		(descr "Micro SD, SMD, right-angle, push-pull (https://www.hirose.com/product/en/download_file/key_name/DM3AT-SF-PEJM5/category/Drawing%20(2D)/doc_file_id/44099/?file_category_id=6&item_id=06090031000&is_series=)")
 		(tags "Micro SD")
 		(property "Reference" "J5"
@@ -4353,7 +4353,7 @@
 			)
 			(polygon
 				(pts
-					(xy 116.725 140.15) (xy 125.425 140.15) (xy 125.425 138.55) (xy 116.725 138.55)
+					(xy 116.725 145.25) (xy 125.425 145.25) (xy 125.425 143.65) (xy 116.725 143.65)
 				)
 			)
 		)
@@ -4383,7 +4383,7 @@
 			)
 			(polygon
 				(pts
-					(xy 117.075 148.25) (xy 114.525 148.25) (xy 114.525 149.6) (xy 117.075 149.6)
+					(xy 117.075 153.35) (xy 114.525 153.35) (xy 114.525 154.7) (xy 117.075 154.7)
 				)
 			)
 		)
@@ -4413,7 +4413,7 @@
 			)
 			(polygon
 				(pts
-					(xy 126.125 139.85) (xy 125.425 139.85) (xy 125.425 147.45) (xy 126.125 147.45)
+					(xy 126.125 144.95) (xy 125.425 144.95) (xy 125.425 152.55) (xy 126.125 152.55)
 				)
 			)
 		)
@@ -4443,7 +4443,7 @@
 			)
 			(polygon
 				(pts
-					(xy 126.475 137.25) (xy 127.225 137.25) (xy 127.225 134) (xy 126.475 134)
+					(xy 126.475 142.35) (xy 127.225 142.35) (xy 127.225 139.1) (xy 126.475 139.1)
 				)
 			)
 		)
@@ -4473,7 +4473,7 @@
 			)
 			(polygon
 				(pts
-					(xy 126.475 142.05) (xy 127.225 142.05) (xy 127.225 138.45) (xy 126.475 138.45)
+					(xy 126.475 147.15) (xy 127.225 147.15) (xy 127.225 143.55) (xy 126.475 143.55)
 				)
 			)
 		)
@@ -5124,7 +5124,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "15632881-8c33-5c78-a78c-e5a675d5273c")
-		(at 207.65 122.77)
+		(at 207.75 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R20"
@@ -8070,7 +8070,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "37c0ea11-e36f-5921-93a1-176f142d4d28")
-		(at 187.63 122.77)
+		(at 187.73 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R13"
@@ -9482,7 +9482,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "430e19c3-0b73-5cce-96c8-662af974adbd")
-		(at 216.17 122.76)
+		(at 216.27 122.76)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C10"
@@ -10969,7 +10969,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "4941eaa6-aa1a-5897-b489-7eda594bb694")
-		(at 190.49 122.77)
+		(at 190.59 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R14"
@@ -12314,7 +12314,7 @@
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "B.Cu")
 		(uuid "5efd6611-e4e1-58ec-9103-ae9381e956be")
-		(at 171.19 124)
+		(at 171.29 124)
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q2"
@@ -15687,7 +15687,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "760e5d90-2232-542b-a42b-45e1dacc3b72")
-		(at 213.35 122.76)
+		(at 213.45 122.76)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C9"
@@ -16285,7 +16285,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "7b3180f5-2dd3-5ee2-a3e7-5b5885f2c77c")
-		(at 201.93 122.77)
+		(at 202.03 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R18"
@@ -17803,7 +17803,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "8ab191d8-a4d6-5f9a-9e12-8c615ba743bb")
-		(at 193.35 122.77)
+		(at 193.45 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R15"
@@ -18262,7 +18262,7 @@
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "B.Cu")
 		(uuid "8f3b8b55-dfc5-55fc-90c3-e2e9f0841fb0")
-		(at 176.05 124)
+		(at 176.15 124)
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q3"
@@ -19528,7 +19528,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "9c3b6fe0-4c58-585a-bdaa-f3141d707b02")
-		(at 199.07 122.77)
+		(at 199.17 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R17"
@@ -21212,9 +21212,9 @@
 	(footprint "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 		(layer "B.Cu")
 		(uuid "aa3bb646-3273-52e0-9a68-4239d419bb7f")
-		(at 158.85 125.05)
+		(at 158.9 125.05)
 		(descr "TSSOP, 14 Pin (JEDEC MO-153 variation AB-1, 1.00mm body thickness, https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
-		(tags "TSSOP SO")
+		(tags "TSSOP SO JEDEC-MO-153-AB-1 Texas_PW0014A NXP-SOT402-1 Infineon_PG-TSSOP-14-1")
 		(property "Reference" "U3"
 			(at 0 3.45 0)
 			(layer "B.SilkS")
@@ -21356,8 +21356,8 @@
 			(uuid "3bc698fd-a53c-54f2-8f16-60c49e5ef20e")
 		)
 		(fp_line
-			(start -3.85 -2.4)
-			(end -3.85 2.4)
+			(start -3.9 -2.4)
+			(end -3.9 2.4)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -21366,7 +21366,7 @@
 			(uuid "d72101a4-5f77-5151-9bb7-ed2e560b257b")
 		)
 		(fp_line
-			(start -3.85 2.4)
+			(start -3.9 2.4)
 			(end -2.45 2.4)
 			(stroke
 				(width 0.05)
@@ -21387,7 +21387,7 @@
 		)
 		(fp_line
 			(start -2.45 -2.4)
-			(end -3.85 -2.4)
+			(end -3.9 -2.4)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -21437,7 +21437,7 @@
 		)
 		(fp_line
 			(start 2.45 2.4)
-			(end 3.85 2.4)
+			(end 3.9 2.4)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -21456,7 +21456,7 @@
 			(uuid "12d7b83d-fb6e-5577-87af-4cb4873240db")
 		)
 		(fp_line
-			(start 3.85 -2.4)
+			(start 3.9 -2.4)
 			(end 2.45 -2.4)
 			(stroke
 				(width 0.05)
@@ -21466,8 +21466,8 @@
 			(uuid "7ece517f-6dca-5c6f-9485-3cfe5402ffd8")
 		)
 		(fp_line
-			(start 3.85 2.4)
-			(end 3.85 -2.4)
+			(start 3.9 2.4)
+			(end 3.9 -2.4)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -21500,112 +21500,112 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -2.8625 1.95)
-			(size 1.475 0.4)
+			(at -2.875 1.95)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3V3")
 			(uuid "fbe1e31d-9014-5b26-ae3c-ba20c33b02e9")
 		)
 		(pad "2" smd roundrect
-			(at -2.8625 1.3)
-			(size 1.475 0.4)
+			(at -2.875 1.3)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/ISP_MOSI")
 			(uuid "ff0a5d4a-f5fc-5cbf-93ea-1a818ae6ea2c")
 		)
 		(pad "3" smd roundrect
-			(at -2.8625 0.65)
-			(size 1.475 0.4)
+			(at -2.875 0.65)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/ISP_SCK")
 			(uuid "4c16616c-989d-5f80-a02c-2311217b9661")
 		)
 		(pad "4" smd roundrect
-			(at -2.8625 0)
-			(size 1.475 0.4)
+			(at -2.875 0)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "9223b118-5ec0-513c-98a6-08976a713069")
 		)
 		(pad "5" smd roundrect
-			(at -2.8625 -0.65)
-			(size 1.475 0.4)
+			(at -2.875 -0.65)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/ISP_MISO")
 			(uuid "83ab4275-7261-5ddf-9c8a-b4a7f39decb6")
 		)
 		(pad "6" smd roundrect
-			(at -2.8625 -1.3)
-			(size 1.475 0.4)
+			(at -2.875 -1.3)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U3-NC-Pad6)")
 			(uuid "e5947c3d-22ce-58d1-bbfe-f5d4d37637fa")
 		)
 		(pad "7" smd roundrect
-			(at -2.8625 -1.95)
-			(size 1.475 0.4)
+			(at -2.875 -1.95)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "905a0e02-af72-5add-aa9d-e4fb5eae0df4")
 		)
 		(pad "8" smd roundrect
-			(at 2.8625 -1.95)
-			(size 1.475 0.4)
+			(at 2.875 -1.95)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/ISP_OE")
 			(uuid "f0a5e01d-8391-50e2-a0c2-6cea9f91371d")
 		)
 		(pad "9" smd roundrect
-			(at 2.8625 -1.3)
-			(size 1.475 0.4)
+			(at 2.875 -1.3)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U3-NC-Pad9)")
 			(uuid "0f330c9b-2850-5547-b4ae-4052e473837f")
 		)
 		(pad "10" smd roundrect
-			(at 2.8625 -0.65)
-			(size 1.475 0.4)
+			(at 2.875 -0.65)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/DUT_PB3")
 			(uuid "48ee0b2b-1ad5-5871-b44f-47a050321a57")
 		)
 		(pad "11" smd roundrect
-			(at 2.8625 0)
-			(size 1.475 0.4)
+			(at 2.875 0)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U3-B3-Pad11)")
 			(uuid "f6a39b26-e6af-5bba-a243-4ce7cfc59204")
 		)
 		(pad "12" smd roundrect
-			(at 2.8625 0.65)
-			(size 1.475 0.4)
+			(at 2.875 0.65)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/DUT_PB1")
 			(uuid "4132bac3-f9c1-5b8e-90b6-32c536b764af")
 		)
 		(pad "13" smd roundrect
-			(at 2.8625 1.3)
-			(size 1.475 0.4)
+			(at 2.875 1.3)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/DUT_PB2")
 			(uuid "c35279c7-4ee4-5eff-bf77-3392fcbbc116")
 		)
 		(pad "14" smd roundrect
-			(at 2.8625 1.95)
-			(size 1.475 0.4)
+			(at 2.875 1.95)
+			(size 1.55 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "DUT_5V")
@@ -25860,7 +25860,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "cf8ee585-186c-5875-8cdf-d9408b3a6cab")
-		(at 204.79 122.77)
+		(at 204.89 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R19"
@@ -26396,7 +26396,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "d34c6f21-cbc8-507f-9072-c88f23e2ca3b")
-		(at 218.99 122.76)
+		(at 219.09 122.76)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C11"
@@ -27007,7 +27007,7 @@
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "B.Cu")
 		(uuid "da8bd91d-f692-5e6b-943d-badde43348f3")
-		(at 180.91 124)
+		(at 181.01 124)
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q4"
@@ -29323,7 +29323,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e60d1b9b-a645-5b5d-926b-71af2c5267c9")
-		(at 184.77 122.77)
+		(at 184.87 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R12"
@@ -30165,7 +30165,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "e992eb07-b7a3-5b2e-9108-05755a78b6c1")
-		(at 196.21 122.77)
+		(at 196.31 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R16"
@@ -30505,7 +30505,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "ed2c9bc2-8e12-5411-9c32-d04beb79ecbf")
-		(at 210.51 122.77)
+		(at 210.61 122.77)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R21"
@@ -30900,7 +30900,7 @@
 	(footprint "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
 		(layer "B.Cu")
 		(uuid "f801101f-79fe-5976-98cb-94f98879355f")
-		(at 165.98 123.55)
+		(at 166.08 123.55)
 		(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 		(tags "VSSOP SO JEDEC-MO-187-CA Texas_DCU0008A")
 		(property "Reference" "U4"
@@ -31529,7 +31529,7 @@
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "ff2aa322-a9ee-52fb-96d3-e2420037ae16")
-		(at 221.81 122.76)
+		(at 221.91 122.76)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C12"

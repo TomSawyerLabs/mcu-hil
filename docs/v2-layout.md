@@ -35,7 +35,8 @@ Checks on the generated boards (kicad-cli 10.0.8, 2026-12-04):
 - **Underside:** everything else, since the 1.5 mm stack leaves no room under the module.
   - RJ45 (J4) on the top edge between the holes, next to the Ethernet pins (module pins 3–19).
   - USB-C (J3) on the right edge, above J2 so its shell pins clear J2's pads (USB is module pins 103/105).
-  - microSD (J5) on the bottom edge.
+  - microSD (J5) on the bottom edge, slot mouth 0.3 mm in from it (copper-to-edge clearance); a card sticks out 1.1 mm when in, 5.1 mm when
+    ejected.
   - rpiboot button (SW1) and the four LEDs (power, activity, status, DUT reset) on the left edge.
 - **To check in the fit check:** the RJ45's and USB-C shell's through-hole pins come out on the module side, under
   the module, with 1.5 mm of stack height.
