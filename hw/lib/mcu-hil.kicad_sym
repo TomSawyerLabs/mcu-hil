@@ -1326,56 +1326,56 @@
 			)
 		)
 	)
-	(symbol "HR911130C"
+	(symbol "RJ45-5034-8P"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "J"
-			(at -10.16 16.51 0)
+			(at -10.16 13.97 0)
 			(effects
 				(font (size 1.27 1.27))
 				(justify left)
 			)
 		)
-		(property "Value" "HR911130C"
-			(at -10.16 -16.51 0)
+		(property "Value" "RJ45-5034-8P"
+			(at -10.16 -13.97 0)
 			(effects
 				(font (size 1.27 1.27))
 				(justify left)
 			)
 		)
-		(property "Footprint" "mcu-hil:RJ45_HanRun_HR911130C"
+		(property "Footprint" "mcu-hil:RJ45_JXTCONN_RJ45-5034-8P"
 			(at 0 0 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/RJ45-Transformer_HR911130C_C50933.html"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C51913060.pdf"
 			(at 0 0 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(property "Description" "Gigabit RJ45 MagJack with LEDs. TCT = PHY-side centre taps (all four, tied inside); CHS_GND = Bob Smith termination (via internal cap)"
+		(property "Description" "Sunken RJ45 without magnetics, two LEDs: 1.1 mm into a board cutout, 8.8 mm above the board"
 			(at 0 0 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "RJ45 magjack ethernet"
+		(property "ki_keywords" "RJ45 ethernet sunken"
 			(at 0 0 0)
 			(effects
 				(font (size 1.27 1.27))
 				(hide yes)
 			)
 		)
-		(symbol "HR911130C_0_1"
+		(symbol "RJ45-5034-8P_0_1"
 			(rectangle
-				(start -10.16 15.24)
-				(end 10.16 -15.24)
+				(start -10.16 12.7)
+				(end 10.16 -12.7)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -1385,30 +1385,16 @@
 				)
 			)
 		)
-		(symbol "HR911130C_1_1"
-			(pin passive line
-				(at -12.7 12.7 0)
-				(length 2.54)
-				(name "MDI0+"
-					(effects
-						(font (size 1.27 1.27))
-					)
-				)
-				(number "P2"
-					(effects
-						(font (size 1.27 1.27))
-					)
-				)
-			)
+		(symbol "RJ45-5034-8P_1_1"
 			(pin passive line
 				(at -12.7 10.16 0)
 				(length 2.54)
-				(name "MDI0-"
+				(name "1"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "P3"
+				(number "1"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1417,12 +1403,12 @@
 			(pin passive line
 				(at -12.7 7.62 0)
 				(length 2.54)
-				(name "MDI1+"
+				(name "2"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "P4"
+				(number "2"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1431,12 +1417,12 @@
 			(pin passive line
 				(at -12.7 5.08 0)
 				(length 2.54)
-				(name "MDI1-"
+				(name "3"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "P7"
+				(number "3"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1445,12 +1431,12 @@
 			(pin passive line
 				(at -12.7 2.54 0)
 				(length 2.54)
-				(name "MDI2+"
+				(name "4"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "P5"
+				(number "4"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1459,12 +1445,12 @@
 			(pin passive line
 				(at -12.7 0 0)
 				(length 2.54)
-				(name "MDI2-"
+				(name "5"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "P6"
+				(number "5"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1473,12 +1459,12 @@
 			(pin passive line
 				(at -12.7 -2.54 0)
 				(length 2.54)
-				(name "MDI3+"
+				(name "6"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "P8"
+				(number "6"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1487,54 +1473,26 @@
 			(pin passive line
 				(at -12.7 -5.08 0)
 				(length 2.54)
-				(name "MDI3-"
+				(name "7"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "P9"
-					(effects
-						(font (size 1.27 1.27))
-					)
-				)
-			)
-			(pin passive line
-				(at -12.7 -10.16 0)
-				(length 2.54)
-				(name "TCT"
-					(effects
-						(font (size 1.27 1.27))
-					)
-				)
-				(number "P1"
+				(number "7"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
 			)
 			(pin passive line
-				(at -12.7 -12.7 0)
+				(at -12.7 -7.62 0)
 				(length 2.54)
-				(name "CHS_GND"
+				(name "8"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "P10"
-					(effects
-						(font (size 1.27 1.27))
-					)
-				)
-			)
-			(pin passive line
-				(at 12.7 12.7 180)
-				(length 2.54)
-				(name "LED1_A"
-					(effects
-						(font (size 1.27 1.27))
-					)
-				)
-				(number "14"
+				(number "8"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1543,12 +1501,12 @@
 			(pin passive line
 				(at 12.7 10.16 180)
 				(length 2.54)
-				(name "LED1_K"
+				(name "LEDL_A"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "13"
+				(number "9"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1557,7 +1515,21 @@
 			(pin passive line
 				(at 12.7 7.62 180)
 				(length 2.54)
-				(name "LED2_A"
+				(name "LEDL_K"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "10"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 5.08 180)
+				(length 2.54)
+				(name "LEDR_A"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1569,9 +1541,9 @@
 				)
 			)
 			(pin passive line
-				(at 12.7 5.08 180)
+				(at 12.7 2.54 180)
 				(length 2.54)
-				(name "LED2_K"
+				(name "LEDR_K"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1583,28 +1555,936 @@
 				)
 			)
 			(pin passive line
-				(at 12.7 -10.16 180)
+				(at 12.7 -7.62 180)
 				(length 2.54)
 				(name "SHIELD"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "SHIELD0"
+				(number "SH"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+		)
+	)
+	(symbol "HX5008NL"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "T"
+			(at -5.08 19.05 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "HX5008NL"
+			(at -5.08 -19.05 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "mcu-hil:Transformer_Pulse_HX5008NL"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C962544.pdf"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "Gigabit Ethernet transformer, 4 channels 1:1. TD/TCT = chip side, MX/MCT = cable side"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "ethernet magnetics transformer"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(symbol "HX5008NL_0_1"
+			(rectangle
+				(start -5.08 17.78)
+				(end 5.08 -17.78)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "HX5008NL_1_1"
+			(pin passive line
+				(at -7.62 15.24 0)
+				(length 2.54)
+				(name "TCT1"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "1"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
 			)
 			(pin passive line
-				(at 12.7 -12.7 180)
+				(at -7.62 12.7 0)
 				(length 2.54)
-				(name "SHIELD"
+				(name "TD1+"
 					(effects
 						(font (size 1.27 1.27))
 					)
 				)
-				(number "SHIELD1"
+				(number "2"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 10.16 0)
+				(length 2.54)
+				(name "TD1-"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "3"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 7.62 0)
+				(length 2.54)
+				(name "TCT2"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 5.08 0)
+				(length 2.54)
+				(name "TD2+"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "TD2-"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "6"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "TCT3"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "7"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name "TD3+"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "8"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -5.08 0)
+				(length 2.54)
+				(name "TD3-"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "9"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -7.62 0)
+				(length 2.54)
+				(name "TCT4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "10"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -10.16 0)
+				(length 2.54)
+				(name "TD4+"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "11"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -12.7 0)
+				(length 2.54)
+				(name "TD4-"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "12"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 15.24 180)
+				(length 2.54)
+				(name "MCT1"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "24"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 12.7 180)
+				(length 2.54)
+				(name "MX1+"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "23"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 10.16 180)
+				(length 2.54)
+				(name "MX1-"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "22"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 7.62 180)
+				(length 2.54)
+				(name "MCT2"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "21"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 5.08 180)
+				(length 2.54)
+				(name "MX2+"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "20"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name "MX2-"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "19"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name "MCT3"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "18"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name "MX3+"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "17"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -5.08 180)
+				(length 2.54)
+				(name "MX3-"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "16"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -7.62 180)
+				(length 2.54)
+				(name "MCT4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "15"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -10.16 180)
+				(length 2.54)
+				(name "MX4+"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "14"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -12.7 180)
+				(length 2.54)
+				(name "MX4-"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "13"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+		)
+	)
+	(symbol "eMMC_FBGA153"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -15.24 21.59 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "eMMC_FBGA153"
+			(at -15.24 -24.13 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_BGA:LFBGA-153_11.5x13mm_Layout14x14_P0.5mm"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C499918.pdf"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Description" "eMMC 5.1 flash, JEDEC 153-ball. VCC = 3.3 V flash supply, VCCQ = 1.8 V interface supply"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "eMMC flash"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(symbol "eMMC_FBGA153_0_1"
+			(rectangle
+				(start -15.24 20.32)
+				(end 15.24 -20.32)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "eMMC_FBGA153_1_1"
+			(pin input line
+				(at -17.78 17.78 0)
+				(length 2.54)
+				(name "CLK"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "M6"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 15.24 0)
+				(length 2.54)
+				(name "CMD"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "M5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 10.16 0)
+				(length 2.54)
+				(name "DAT0"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "A3"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 7.62 0)
+				(length 2.54)
+				(name "DAT1"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "A4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 5.08 0)
+				(length 2.54)
+				(name "DAT2"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "A5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 2.54 0)
+				(length 2.54)
+				(name "DAT3"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "B2"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 0 0)
+				(length 2.54)
+				(name "DAT4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "B3"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 -2.54 0)
+				(length 2.54)
+				(name "DAT5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "B4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 -5.08 0)
+				(length 2.54)
+				(name "DAT6"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "B5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -17.78 -7.62 0)
+				(length 2.54)
+				(name "DAT7"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "B6"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin input line
+				(at -17.78 -12.7 0)
+				(length 2.54)
+				(name "~{RST}"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "K5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin output line
+				(at -17.78 -15.24 0)
+				(length 2.54)
+				(name "DS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "H5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 17.78 180)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "E6"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 15.24 180)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "F5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 12.7 180)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "J10"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 10.16 180)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "K9"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 5.08 180)
+				(length 2.54)
+				(name "VCCQ"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "C6"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 2.54 180)
+				(length 2.54)
+				(name "VCCQ"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "M4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 0 180)
+				(length 2.54)
+				(name "VCCQ"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "N4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 -2.54 180)
+				(length 2.54)
+				(name "VCCQ"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "P3"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 17.78 -5.08 180)
+				(length 2.54)
+				(name "VCCQ"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "P5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin passive line
+				(at 17.78 -10.16 180)
+				(length 2.54)
+				(name "VDDI"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "C2"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at -12.7 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "A6"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at -10.16 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "C4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at -7.62 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "E7"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "G5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "H10"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "J5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "K8"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 5.08 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "N2"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 7.62 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "N5"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 10.16 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "P4"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+			)
+			(pin power_in line
+				(at 12.7 -22.86 90)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font (size 1.27 1.27))
+					)
+				)
+				(number "P6"
 					(effects
 						(font (size 1.27 1.27))
 					)
@@ -1630,7 +2510,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Hirose_DF40:Hirose_DF40C-100DS-0.4V_2x50_P0.4mm"
+		(property "Footprint" "mcu-hil:Amphenol_10164227-1004A1RLF_2x50_P0.4mm"
 			(at 0 0 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3092,7 +3972,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Hirose_DF40:Hirose_DF40C-100DS-0.4V_2x50_P0.4mm"
+		(property "Footprint" "mcu-hil:Amphenol_10164227-1004A1RLF_2x50_P0.4mm"
 			(at 0 0 0)
 			(effects
 				(font (size 1.27 1.27))

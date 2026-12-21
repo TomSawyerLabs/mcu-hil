@@ -101,7 +101,7 @@ which leaves those parts unfitted. The board must stay fully safe and working ei
   pick a part with Ioff or power it from the DUT rail). XTAL1 is pulsed through the clock buffer, so **the HV option
   needs the clock-override buffer fitted** (the Si5351 stays optional).
   The pin map is in [v2-pinmap.md](v2-pinmap.md#high-voltage-programming).
-- **CM carrier:** microSD slot (CM4/CM5 Lite; network boot is the plan, so no storage should be needed),
+- **CM carrier:** optional microSD slot or eMMC (CM4/CM5 Lite; network boot is the plan, so no storage should be needed),
   Ethernet jack for network boot, and a USB-C port for backup power and rpiboot firmware flashing.
   On CM4 the single USB 2.0 port is shared by rpiboot and the DUT, which the USB switch above handles.
 - **Power input:** USB-C only. No PoE in this version, and no secondary power inputs anywhere;
@@ -109,6 +109,6 @@ which leaves those parts unfitted. The board must stay fully safe and working ei
 
 ## Shared GPIO map constraint
 
-Both variants use the BCM GPIO 0–27 bank. CM4 and CM5 bring all of it out on their two Hirose DF40
+Both variants use the BCM GPIO 0–27 bank. CM4 and CM5 bring all of it out on their two
 100-pin connectors, with the same alt functions as the 40-pin header, so one map serves both. The carrier gets
 extra pins (USB, more power control, maybe I2C GPIO expanders) that the HAT lacks. On the HAT the DUT USB goes over a cable.

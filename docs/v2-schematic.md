@@ -36,8 +36,8 @@ Shared by both boards:
 | `hv` | MT3608 12 V boost, 12 V switch onto RESET, TCA6416A for the 16 HVPP lines |
 | `usb` | TS3USB221A switch(es): carrier has two in cascade, HAT has one |
 
-Carrier only: `cm` (the two DF40 connectors) and `carrier_io` (USB-C power and rpiboot, Ethernet MagJack,
-microSD with its power switch, rpiboot button, LEDs, mounting holes). HAT only: `hat_io` (40-pin header,
+Carrier only: `cm` (the two module connectors) and `carrier_io` (USB-C power and rpiboot, Ethernet jack and
+transformer, microSD with its power switch or eMMC, rpiboot button, LEDs, mounting holes). HAT only: `hat_io` (40-pin header,
 ID EEPROM, USB-C loopback port, LED, mounting holes).
 
 ## Population options
@@ -45,13 +45,15 @@ ID EEPROM, USB-C loopback port, LED, mounting holes).
 Optional blocks are independent on/off options, chosen per build (defined with their rules in
 [`hw/options.toml`](../hw/options.toml)): `XTAL` (16 MHz crystal and load caps), `XSW` (Pi-controlled crystal
 switch), `CLK` (clock override buffer), `SI` (Si5351 and its buffer), `HV`, and on the carrier `SD` (microSD slot,
-its power switch and pull-up; network boot needs no card). There are no KiCad design variants.
+its power switch and pull-up) and `EMMC` (soldered eMMC instead of the slot; off unless asked for). Network boot
+needs neither. There are no KiCad design variants.
 
 Each optional part's `Option` field is a condition: space-separated terms that must all hold. `X` means option X is
 on, `!X` means it is off. Examples: the crystal switch is `XSW`, its 0R bypass is `!XSW`, and the XTAL1-side load
-cap is `XTAL !XSW`. The schematic's own DNP flags show the build with every option on. For any other mix,
+cap is `XTAL !XSW`. The schematic's own DNP flags show the default build (every option on except `EMMC`). For any other mix,
 `cd tools && python -m bom carrier --without SD,HV` writes that build's JLC BOM (`--only` picks options the other
-way round, `--list` lists them). Rules it enforces: HV needs CLK, XSW needs XTAL.
+way round, `--with EMMC --without SD` swaps the slot for the eMMC, `--list` lists them). Rules it enforces: HV needs
+CLK, XSW needs XTAL, and SD and EMMC exclude each other.
 
 Each part's `LCSC` field is its preferred JLC part and its `Spec` field says what may replace it when stock runs
 short (no Spec: that exact part only). The chosen parts live in `hw/<board>/bom.lock.json`; see the README.
@@ -89,10 +91,15 @@ HV needs CLK, because HVPP clocks XTAL1 through the GPCLK0 buffer (user OK'd, 20
 - **CM5 USB-C power.** CM5 pins 94/96 (CC1/CC2) let CM5's PMIC negotiate 5 V/5 A; on CM4 they are ADC inputs with
   100 nF on the module. The carrier leaves them open and fits 5.1k Rd on the USB-C port, which works with both.
   CM5 then runs without 5 A PD.
-- **Ethernet.** HR911130C 1:1 MagJack. PHY-side centre taps (P1) to GND through 100 nF; P10 (Bob Smith
-  termination, internal cap) to GND. LED pins decoded from JLC's symbol: 14 = LED1 anode, 13 = LED1 cathode,
-  11 = LED2 anode, 12 = LED2 cathode. LED1 shows activity (Ethernet_nLED3), LED2 shows speed (Ethernet_nLED2).
-  Colours are not confirmed (HanRun's datasheet could not be downloaded).
+- **Ethernet.** A plain sunken RJ45 (JXTCONN RJ45-5034-8P) and a separate 1:1 gigabit transformer (Pulse HX5008NLT),
+  because jacks with built-in magnetics are taller. Module-side centre taps each go to GND through 100 nF; cable-side
+  ones through 75R each into a shared 1 nF 2 kV to GND (Bob Smith termination). The shield goes to GND. The left LED
+  (pins 9+/10−) shows activity (Ethernet_nLED3), the right one (11+/12−) speed (Ethernet_nLED2). The drawing doesn't
+  give their colours.
+- **eMMC** (option `EMMC`, Lite modules only, instead of `SD`). Samsung KLM8G1GETF-B041, 8 GB; the 16 GB
+  KLMAG1JETD-B041 (C499919) has the same pinout and size. VCC is 3.3 V. VCCQ is 1.8 V only on this family, so it runs
+  from the module's 1.8 V output, and SD_VDD_OVERRIDE is tied to 3.3 V to make the module signal at 1.8 V. That is why
+  it can't be fitted together with the slot. The module has no data-strobe pin, so HS200 is the fastest mode.
 - **HAT+ rules** (HAT+ specification): only the ID EEPROM and 3.9k pull-ups on ID_SD/ID_SC; EEPROM WP pulled up
   with 1k, with a solder jumper and a test point to write it; the HAT never powers the Pi; the board must be
   safe in STANDBY (5 V up, 3.3 V down), which it is because every enable defaults off.
@@ -102,7 +109,9 @@ HV needs CLK, because HVPP clocks XTAL1 through the GPCLK0 buffer (user OK'd, 20
 - ATmega16U2: Microchip doc7799 (pin table, §25 HVPP, table 25-9).
 - TXU0304, TXU0202, SN74LV1T126, TPS22918, TCA6416A, TS3USB221A, INA226/INA228: TI datasheets.
 - CM4 and CM5 datasheets (pinout tables), CM4 IO board datasheet (schematics), HAT+ specification.
-- JLC/EasyEDA footprints via `easyeda2kicad` 1.0.1 for TS3USB221A (RSE), HR911130C and the SWPA4030 inductor.
+- JLC/EasyEDA footprints via `easyeda2kicad` 1.0.1 for TS3USB221A (RSE) and the SWPA4030 inductor.
+- RJ45, transformer, and module connector footprints: drawn from JXTCONN's, Pulse's, and Amphenol's drawings.
+- eMMC balls: Samsung KLM8G1GETF-B041 datasheet.
 
 ## Still to check
 
@@ -113,6 +122,7 @@ HV needs CLK, because HVPP clocks XTAL1 through the GPCLK0 buffer (user OK'd, 20
   [HAT](https://app.sharedcopper.com/cameron/mcu-hil-hat). These are snapshots: edits made there are not
   pulled back into the repo.
 - Tidier sheet layout (the generated placement is functional but sparse).
-- HR911130C LED colours, and its footprint against HanRun's drawing.
-- ~~The DF40 footprint's pin-1 orientation~~: placed from Raspberry Pi's CM4IO footprint, see
+- RJ45 LED colours.
+- An eMMC boot on real hardware (CM4 Lite and CM5 Lite).
+- ~~The module connectors' pin-1 orientation~~: placed from Raspberry Pi's CM4IO footprint, see
   [v2-layout.md](v2-layout.md).

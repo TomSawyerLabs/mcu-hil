@@ -1,5 +1,6 @@
 # Population options: independent on/off choices made per build.
 # A part's KiCad "Option" field is a condition: space-separated terms that must all hold.
+# default = false: off unless asked for (--with X). conflicts: options that can't be on together.
 # "X" = fitted when option X is on, "!X" = fitted when it is off. No field = always fitted.
 # Make a build's BOM with tools/bom (python -m bom --help, run from tools/).
 
@@ -21,5 +22,11 @@ description = "Pi-controlled crystal disconnect switch (off: 0R bypass fitted)"
 needs = ["XTAL"]
 
 [options.SD]
-description = "microSD slot and its power switch"
+description = "microSD slot and its power switch (Lite modules)"
 boards = ["carrier"]
+
+[options.EMMC]
+description = "8 GB eMMC on the module side, instead of the microSD slot (Lite modules)"
+boards = ["carrier"]
+default = false
+conflicts = ["SD"]  # one SDIO bus, and the eMMC option forces it to 1.8 V signalling

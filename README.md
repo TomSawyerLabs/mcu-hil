@@ -12,7 +12,7 @@ more later) get their own boards built from the same base design.
 Each variant is a complete board with its MCU(s) on it. They share schematic sheets and one GPIO map.
 
 - **CM4/CM5 carrier** (primary): same 55 × 40 mm outline as the Compute Module, so they stack.
-  USB-C for power and rpiboot, Ethernet for network boot, microSD.
+  USB-C for power and rpiboot, Ethernet for network boot, and an optional microSD slot or eMMC.
 - **Pi HAT** (paused while the carrier is finished): for 40-pin Raspberry Pi boards. Powered by the Pi; its USB-C is a data link back to
   the Pi through a short loopback cable.
 
@@ -33,7 +33,7 @@ The boards (`.kicad_pcb`) started from `cd tools && python -m pcbgen`, which lay
 interface parts and leaves the rest in a scratch area beside each board ([layout notes](docs/v2-layout.md)).
 The boards are edited in KiCad from here on; `pcbgen` won't replace an existing board without `--overwrite`.
 
-Optional blocks (crystal, crystal switch, clock override, Si5351, HV programming, microSD) are independent
+Optional blocks (crystal, crystal switch, clock override, Si5351, HV programming, microSD, eMMC) are independent
 on/off options, listed in [`hw/options.toml`](hw/options.toml). Make the JLC BOM for any mix with
 `cd tools && python -m bom carrier --without SD,HV` (`--list` shows the options). It writes
 `hw/<board>/out/<build>-bom.csv` and a report.

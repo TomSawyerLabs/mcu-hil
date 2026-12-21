@@ -5,7 +5,8 @@ Pin tables come from the manufacturers' datasheets (checked 2026-11-13):
 - TCA6416A (TI SCPS194F, figure 5-2, RTW package).
 - TS3USB221A (TI, table 4-1, RSE package).
 - SN74LVC1G66 (TI, DBV package: 1 A, 2 B, 3 GND, 4 C, 5 VCC).
-- HR911130C (HanRun): pin functions decoded from JLC/EasyEDA's symbol for C50933, see docs/v2-schematic.md.
+- RJ45-5034-8P (JXTCONN drawing), HX5008NL (Pulse PS-0118.001-D) and the 153-ball eMMC (Samsung KLM8G1GETF-B041,
+  table 2), checked 2026-12-20.
 - Raspberry Pi CM4/CM5 connectors: hw/lib/cm4-cm5-pins.csv, from the CM4 and CM5 datasheets' pinout tables.
 """
 
@@ -95,19 +96,48 @@ def sn74lvc1g66():
         keywords="analog switch")
 
 
-def hr911130c():
+def rj45_5034():
     return make_symbol(
-        "HR911130C", "J",
-        left=[("P2", "MDI0+", P), ("P3", "MDI0-", P), ("P4", "MDI1+", P), ("P7", "MDI1-", P),
-              ("P5", "MDI2+", P), ("P6", "MDI2-", P), ("P8", "MDI3+", P), ("P9", "MDI3-", P), None,
-              ("P1", "TCT", P), ("P10", "CHS_GND", P)],
-        right=[("14", "LED1_A", P), ("13", "LED1_K", P), ("11", "LED2_A", P), ("12", "LED2_K", P), None,
-               None, None, None, None, ("SHIELD0", "SHIELD", P), ("SHIELD1", "SHIELD", P)],
-        footprint=f"{LIB}:RJ45_HanRun_HR911130C",
-        datasheet="https://lcsc.com/product-detail/RJ45-Transformer_HR911130C_C50933.html",
-        description="Gigabit RJ45 MagJack with LEDs. TCT = PHY-side centre taps (all four, tied inside); "
-                    "CHS_GND = Bob Smith termination (via internal cap)",
-        keywords="RJ45 magjack ethernet")
+        "RJ45-5034-8P", "J",
+        left=[(str(n), str(n), P) for n in range(1, 9)],
+        right=[("9", "LEDL_A", P), ("10", "LEDL_K", P), ("11", "LEDR_A", P), ("12", "LEDR_K", P), None, None, None,
+               ("SH", "SHIELD", P)],
+        footprint=f"{LIB}:RJ45_JXTCONN_RJ45-5034-8P",
+        datasheet="https://www.lcsc.com/datasheet/C51913060.pdf",
+        description="Sunken RJ45 without magnetics, two LEDs: 1.1 mm into a board cutout, 8.8 mm above the board",
+        keywords="RJ45 ethernet sunken")
+
+
+def hx5008nl():
+    left, right = [], []
+    for ch in range(4):
+        left += [(str(3 * ch + 1), f"TCT{ch + 1}", P), (str(3 * ch + 2), f"TD{ch + 1}+", P),
+                 (str(3 * ch + 3), f"TD{ch + 1}-", P)]
+        right += [(str(24 - 3 * ch), f"MCT{ch + 1}", P), (str(23 - 3 * ch), f"MX{ch + 1}+", P),
+                  (str(22 - 3 * ch), f"MX{ch + 1}-", P)]
+    return make_symbol(
+        "HX5008NL", "T", left=left, right=right,
+        footprint=f"{LIB}:Transformer_Pulse_HX5008NL",
+        datasheet="https://www.lcsc.com/datasheet/C962544.pdf",
+        description="Gigabit Ethernet transformer, 4 channels 1:1. TD/TCT = chip side, MX/MCT = cable side",
+        keywords="ethernet magnetics transformer")
+
+
+def emmc153():
+    # The balls Samsung names; the rest are NC or RFU and stay unconnected.
+    vss = ["A6", "C4", "E7", "G5", "H10", "J5", "K8", "N2", "N5", "P4", "P6"]
+    return make_symbol(
+        "eMMC_FBGA153", "U",
+        left=[("M6", "CLK", I), ("M5", "CMD", B), None,
+              *[(b, f"DAT{i}", B) for i, b in enumerate(("A3", "A4", "A5", "B2", "B3", "B4", "B5", "B6"))], None,
+              ("K5", "~{RST}", I), ("H5", "DS", O)],
+        right=[*[(b, "VCC", PW) for b in ("E6", "F5", "J10", "K9")], None,
+               *[(b, "VCCQ", PW) for b in ("C6", "M4", "N4", "P3", "P5")], None, ("C2", "VDDI", P)],
+        bottom=[(b, "VSS", PW) for b in vss],
+        footprint="Package_BGA:LFBGA-153_11.5x13mm_Layout14x14_P0.5mm",
+        datasheet="https://www.lcsc.com/datasheet/C499918.pdf",
+        description="eMMC 5.1 flash, JEDEC 153-ball. VCC = 3.3 V flash supply, VCCQ = 1.8 V interface supply",
+        keywords="eMMC flash")
 
 
 def cm_connectors(csv_path: Path):
@@ -132,7 +162,7 @@ def cm_connectors(csv_path: Path):
         syms.append(make_symbol(
             f"CM4_CM5_{conn}", "J",
             left=left, right=right, min_width=40.64,
-            footprint="Connector_Hirose_DF40:Hirose_DF40C-100DS-0.4V_2x50_P0.4mm",
+            footprint=f"{LIB}:Amphenol_10164227-1004A1RLF_2x50_P0.4mm",
             datasheet="https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf",
             description=f"Raspberry Pi Compute Module 4/5 connector {label} (module pins "
                         f"{'1-100' if label == 'A' else '101-200'}). Pin names: CM4 name, then /CM5 name if different",
@@ -156,7 +186,8 @@ def _cm_type(name: str) -> str:
 
 
 def build(out_lib: Path, csv_path: Path):
-    symbols = [txu0304(), txu0202(), tca6416a_rtw(), ts3usb221a(), tps22918(), sn74lvc1g66(), hr911130c(),
+    symbols = [txu0304(), txu0202(), tca6416a_rtw(), ts3usb221a(), tps22918(), sn74lvc1g66(), rj45_5034(),
+               hx5008nl(), emmc153(),
                *cm_connectors(csv_path)]
     write_library(out_lib, symbols)
     return symbols

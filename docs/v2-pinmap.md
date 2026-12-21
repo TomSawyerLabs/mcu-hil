@@ -3,7 +3,7 @@
 A new map for v2. It does **not** try to match v1 ([v1 map](v1-review.md#v1-pi-gpio-map)).
 
 The CM carrier and the HAT use the same map, which costs nothing. CM4 and CM5 bring out all of BCM GPIO 0–27 on
-their DF40 connectors, with the same alt functions as the Pi's 40-pin header. Pi 4/CM4 (BCM2711) and
+their board connectors, with the same alt functions as the Pi's 40-pin header. Pi 4/CM4 (BCM2711) and
 Pi 5/CM5 (RP1) agree on everything below. Sharing is a nice-to-have, though. If a variant ever needs a
 different pin, it gets one.
 

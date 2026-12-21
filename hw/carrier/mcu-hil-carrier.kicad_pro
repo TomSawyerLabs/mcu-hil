@@ -38,7 +38,7 @@
     ],
     [
       "8c6782f7-d448-5fba-9776-9c1b51ae3177",
-      "Carrier: USB-C power and rpiboot, Ethernet, microSD, LEDs"
+      "Carrier: USB-C power and rpiboot, Ethernet, microSD or eMMC, LEDs"
     ]
   ],
   "board": {

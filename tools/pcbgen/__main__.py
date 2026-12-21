@@ -18,7 +18,9 @@ HW = Path(__file__).resolve().parents[2] / "hw"
 
 
 def carrier() -> Board:
-    """CM4/CM5 carrier: the module's own outline (40 x 55 mm), module on top, everything else underneath.
+    """CM4/CM5 carrier: the module's own outline (40 x 55 mm), module on top, edge connectors underneath.
+
+    The 4 mm module connectors leave 2.5 mm under the module: room for low parts there, and for pin ends.
 
     Module geometry from Raspberry Pi's CM4IO footprint "Raspberry-Pi-4-Compute-Module" (origin on a mounting
     hole, module 40 mm wide and 55 mm tall in that drawing): holes on a 33 x 48 mm grid 3.5 mm in from the edges;
@@ -26,7 +28,10 @@ def carrier() -> Board:
     pin 102 at (35, -31.3), pin 199 at (31.92, -11.7). J2's pins are numbered 1-100 for module pins 101-200.
     """
     b = Board("mcu-hil-carrier", "mcu-hil v2: CM4/CM5 carrier", HW / "carrier", HW / "carrier" / "mcu-hil-carrier.kicad_sch")
-    b.outline(40, 55, r=3)  # CM4/CM5 corners: R3 centred 3 mm in (CM5 STEP model)
+    # CM4/CM5 corners: R3 centred 3 mm in (CM5 STEP model). The notch is the RJ45's cutout, from its footprint
+    # (Dwgs.User), with R0.5 inside corners for the router.
+    b.outline(40, 55, r=3, top=((11.72, 0), (11.72, 7.86, 0.5), (13.905, 7.86), (13.905, 9.2, 0.5),
+                                (26.095, 9.2, 0.5), (26.095, 7.86), (28.28, 7.86, 0.5), (28.28, 0)))
     ox, oy = 3.5, 51.5   # the footprint's origin (a mounting hole) on this board
 
     def cm(x: float, y: float) -> tuple[float, float]:
@@ -35,13 +40,16 @@ def carrier() -> Board:
         b.at(ref, "F", *cm(*xy))
     b.pads("J1", "F", {"1": cm(-2, -31.3), "2": cm(1.08, -31.3), "99": cm(-2, -11.7)})
     b.pads("J2", "F", {"1": cm(31.92, -31.3), "2": cm(35, -31.3), "99": cm(31.92, -11.7)})
-    # Underneath (the module covers the top): Ethernet and USB-C near their module pins (pins 3-19 and
+    # Underneath: Ethernet and USB-C near their module pins (pins 3-19 and
     # 101-105, the top end of both connectors), microSD at the far edge.
-    b.edge("J4", "B", front=(0, -1), edge="top", along=20)      # RJ45, between the top mounting holes
+    # RJ45 between the top mounting holes. Its drawing puts the board edge 3 mm behind its front.
+    b.edge("J4", "B", front=(0, 1), edge="top", along=20, overhang=3)
+    b.at("T1", "B", 20, 20.9, 90)                                # its transformer, chip side toward J1's Ethernet pins
     b.edge("J3", "B", front=(0, 1), edge="right", along=12.3)   # USB-C: power in and rpiboot, clear of J2
     # microSD: slot mouth 0.3 mm in from the bottom edge (copper clearance for its ground tabs). The footprint's
     # fab outline includes the ejected card, which reaches 5.4 mm past the mouth (1.4 mm when pushed in).
     b.edge("J5", "B", front=(0, 1), edge="bottom", along=20, overhang=5.1)
+    b.at("U16", "F", 13.5, 42)                                   # eMMC under the module, by J1's SD pins and the slot
     b.at("SW1", "B", 4.6, 28)                                    # rpiboot button, left edge
     for i, ref in enumerate(("D6", "D7", "D8", "D4")):          # power, activity, status, DUT reset
         b.at(ref, "B", 1.6, 35 + 3.2 * i, 90)

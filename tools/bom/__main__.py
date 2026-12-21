@@ -2,6 +2,7 @@
 
   python -m bom carrier --update --qty 10     pick parts for every position, write hw/carrier/bom.lock.json
   python -m bom carrier --without SD,HV       BOM + report for that build, from the lock
+  python -m bom carrier --with EMMC --without SD    ... with an option that is off by default
   python -m bom carrier --qty 10              ... and re-check the locked parts' stock live
   python -m bom carrier --list                the board's options
 
@@ -40,16 +41,23 @@ def load_options(board: str) -> dict[str, dict]:
     return {k: v for k, v in raw.items() if board in v.get("boards", [board])}
 
 
-def choose(options: dict[str, dict], without: set[str], with_: set[str] | None) -> set[str]:
-    unknown = (without | (with_ or set())) - set(options)
+def defaults(options: dict[str, dict]) -> set[str]:
+    return {k for k, v in options.items() if v.get("default", True)}
+
+
+def choose(options: dict[str, dict], without: set[str], with_: set[str], only: set[str] | None) -> set[str]:
+    unknown = (without | with_ | (only or set())) - set(options)
     if unknown:
         raise BuildError(f"unknown option(s) for this board: {', '.join(sorted(unknown))} "
                          f"(have {', '.join(options)})")
-    on = (set(with_) if with_ is not None else set(options)) - without
+    on = ((only if only is not None else defaults(options)) | with_) - without
     for name in sorted(on):
         missing = set(options[name].get("needs", [])) - on
         if missing:
             raise BuildError(f"{name} needs {', '.join(sorted(missing))}")
+        clash = set(options[name].get("conflicts", [])) & on
+        if clash:
+            raise BuildError(f"{name} can't be fitted together with {', '.join(sorted(clash))}")
     return on
 
 
@@ -85,8 +93,10 @@ def parts(board: str) -> list[dict]:
 
 
 def build_name(options: dict[str, dict], on: set[str]) -> str:
-    off = [o for o in options if o not in on]
-    return "all" if not off else "no-" + "-".join(off)
+    std = defaults(options)
+    off = [o for o in options if o in std and o not in on]
+    extra = [o for o in options if o in on and o not in std]
+    return "_".join((["no-" + "-".join(off)] if off else []) + (["with-" + "-".join(extra)] if extra else [])) or "all"
 
 
 def main() -> int:
@@ -95,7 +105,8 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter,
                                  epilog="\n".join(__doc__.splitlines()[1:]))
     ap.add_argument("board", choices=sorted(BOARDS))
-    ap.add_argument("--without", default="", help="options to leave off, comma-separated (default: all on)")
+    ap.add_argument("--without", default="", help="options to leave off, comma-separated")
+    ap.add_argument("--with", dest="with_", default="", help="options to add that are off by default, comma-separated")
     ap.add_argument("--only", default=None, help="the options to fit, comma-separated; all others off")
     ap.add_argument("--qty", type=int, help="boards to order: with --update, what the stock must cover "
                                             "(default: the lock's); otherwise re-check the lock's stock live")
@@ -110,9 +121,11 @@ def main() -> int:
         if a.list:
             for k, v in options.items():
                 needs = f" (needs {', '.join(v['needs'])})" if v.get("needs") else ""
-                print(f"{k:5} {v['description']}{needs}")
+                clash = f" (not with {', '.join(v['conflicts'])})" if v.get("conflicts") else ""
+                off = "" if v.get("default", True) else " [off by default]"
+                print(f"{k:5} {v['description']}{needs}{clash}{off}")
             return 0
-        on = choose(options, split(a.without), split(a.only) if a.only is not None else None)
+        on = choose(options, split(a.without), split(a.with_), split(a.only) if a.only is not None else None)
         rows = parts(a.board)
         # Every position some build can fit: option-driven parts, plus parts not hand-set DNP.
         lines = lines_of([r for r in rows if r["option"] or not r["dnp"]])

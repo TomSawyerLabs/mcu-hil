@@ -1,6 +1,6 @@
 {
  "qty": 10,
- "updated": "2026-11-23T02:16:51Z",
+ "updated": "2026-12-21T02:36:32Z",
  "lines": {
   " | C114218": {
    "spec": "",
@@ -9,8 +9,8 @@
    "model": "DM3AT-SF-PEJM5",
    "brand": "HRS(Hirose)",
    "library": "Extended",
-   "stock": 13708,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 1665,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "J5"
@@ -23,8 +23,8 @@
    "model": "TS3USB221ARSER",
    "brand": "Texas Instruments",
    "library": "Extended",
-   "stock": 95706,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 57188,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U12",
@@ -38,8 +38,8 @@
    "model": "TPS22918DBVR",
    "brand": "Texas Instruments",
    "library": "Extended",
-   "stock": 51573,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 12326,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U8",
@@ -53,8 +53,8 @@
    "model": "SN74LVC1G66DBVR",
    "brand": "Texas Instruments",
    "library": "Extended",
-   "stock": 75196,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 90102,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U2"
@@ -67,8 +67,8 @@
    "model": "X322516MLB4SI",
    "brand": "YXC Crystal Oscillators",
    "library": "Basic",
-   "stock": 361681,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 211469,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "Y1"
@@ -81,8 +81,8 @@
    "model": "TYPE-C-31-M-12",
    "brand": "Korean Hroparts Elec",
    "library": "Extended",
-   "stock": 477690,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 230867,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "J3"
@@ -95,8 +95,8 @@
    "model": "TCA6416ARTWR",
    "brand": "Texas Instruments",
    "library": "Extended",
-   "stock": 28340,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 24309,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U11"
@@ -109,8 +109,8 @@
    "model": "SN74LV1T126DBVR",
    "brand": "Texas Instruments",
    "library": "Extended",
-   "stock": 7889,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 6073,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U5",
@@ -124,8 +124,8 @@
    "model": "TS-1187A-B-A-B",
    "brand": "XKB Connection",
    "library": "Basic",
-   "stock": 709729,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 672419,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "SW1"
@@ -138,8 +138,8 @@
    "model": "SWPA4030S100MT",
    "brand": "Sunlord",
    "library": "Extended",
-   "stock": 17098,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 85612,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "L1"
@@ -152,8 +152,8 @@
    "model": "TXU0304PWR",
    "brand": "Texas Instruments",
    "library": "Extended",
-   "stock": 4215,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 5341,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U3"
@@ -166,8 +166,8 @@
    "model": "NX3225SA-25MHz-STD-CSR-6",
    "brand": "NDK",
    "library": "Extended",
-   "stock": 6211,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 5511,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "Y2"
@@ -180,11 +180,25 @@
    "model": "INA226AIDGSR",
    "brand": "Texas Instruments",
    "library": "Extended",
-   "stock": 48074,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 14218,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U9"
+   ]
+  },
+  " | C499918": {
+   "spec": "",
+   "preferred": "C499918",
+   "lcsc": "C499918",
+   "model": "KLM8G1GETF-B041",
+   "brand": "Samsung",
+   "library": "Extended",
+   "stock": 847,
+   "checked": "2026-12-21T02:36:32Z",
+   "reason": "preferred",
+   "refs": [
+    "U16"
    ]
   },
   " | C504891": {
@@ -194,25 +208,11 @@
    "model": "SI5351A-B-GTR",
    "brand": "SKYWORKS/SILICON LABS",
    "library": "Extended",
-   "stock": 8284,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 9394,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U7"
-   ]
-  },
-  " | C50933": {
-   "spec": "",
-   "preferred": "C50933",
-   "lcsc": "C50933",
-   "model": "HR911130C",
-   "brand": "HANRUN(Zhongshan HanRun Elec)",
-   "library": "Extended",
-   "stock": 5502,
-   "checked": "2026-11-23T02:16:51Z",
-   "reason": "preferred",
-   "refs": [
-    "J4"
    ]
   },
   " | C5186957": {
@@ -222,11 +222,25 @@
    "model": "TXU0202DCUR",
    "brand": "Texas Instruments",
    "library": "Extended",
-   "stock": 11059,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 20429,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U4"
+   ]
+  },
+  " | C51913060": {
+   "spec": "",
+   "preferred": "C51913060",
+   "lcsc": "C51913060",
+   "model": "RJ45-5034-8P",
+   "brand": "JXTCONN",
+   "library": "Extended",
+   "stock": 199,
+   "checked": "2026-12-21T02:36:32Z",
+   "reason": "preferred",
+   "refs": [
+    "J4"
    ]
   },
   " | C59019": {
@@ -236,26 +250,40 @@
    "model": "ATMEGA16U2-AU",
    "brand": "Microchip Tech",
    "library": "Extended",
-   "stock": 84,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 43,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U1"
    ]
   },
-  " | C597931": {
+  " | C7435219": {
    "spec": "",
-   "preferred": "C597931",
-   "lcsc": "C597931",
-   "model": "DF40C-100DS-0.4V(51)",
-   "brand": "HRS(Hirose)",
+   "preferred": "C7435219",
+   "lcsc": "C7435219",
+   "model": "10164227-1004A1RLF",
+   "brand": "Amphenol ICC",
    "library": "Extended",
-   "stock": 17232,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 318,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "J1",
     "J2"
+   ]
+  },
+  " | C962544": {
+   "spec": "",
+   "preferred": "C962544",
+   "lcsc": "C962544",
+   "model": "HX5008NLT",
+   "brand": "Pulse Elec",
+   "library": "Extended",
+   "stock": 8480,
+   "checked": "2026-12-21T02:36:32Z",
+   "reason": "preferred",
+   "refs": [
+    "T1"
    ]
   },
   "C 100n X5R+ 16V 0402 | C1525": {
@@ -265,8 +293,8 @@
    "model": "CL05B104KO5NNNC",
    "brand": "Samsung Electro-Mechanics",
    "library": "Basic",
-   "stock": 33125783,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 28234248,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "C1",
@@ -287,7 +315,13 @@
     "C26",
     "C27",
     "C30",
-    "C32"
+    "C31",
+    "C32",
+    "C33",
+    "C36",
+    "C39",
+    "C41",
+    "C42"
    ]
   },
   "C 10u X5R+ 10V 0603 | C19702": {
@@ -297,13 +331,15 @@
    "model": "CL10A106KP8NNNC",
    "brand": "Samsung Electro-Mechanics",
    "library": "Basic",
-   "stock": 9837058,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 8207404,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "C4",
     "C21",
-    "C31"
+    "C35",
+    "C38",
+    "C40"
    ]
   },
   "C 10u X5R+ 25V 0805 | C15850": {
@@ -313,8 +349,8 @@
    "model": "CL21A106KAYNNNE",
    "brand": "Samsung Electro-Mechanics",
    "library": "Basic",
-   "stock": 9239837,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 8652951,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "C22",
@@ -328,8 +364,8 @@
    "model": "0402CG120J500NT",
    "brand": "FH (Guangdong Fenghua Advanced Tech)",
    "library": "Basic",
-   "stock": 1564063,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 1778260,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "C6",
@@ -343,11 +379,25 @@
    "model": "0402B102K500NT",
    "brand": "FH (Guangdong Fenghua Advanced Tech)",
    "library": "Basic",
-   "stock": 3826351,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 3277010,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "C18"
+   ]
+  },
+  "C 1n X7R 2000V 1206 | C9196": {
+   "spec": "C 1n X7R 2000V 1206",
+   "preferred": "C9196",
+   "lcsc": "C9196",
+   "model": "1206B102K202NT",
+   "brand": "FH (Guangdong Fenghua Advanced Tech)",
+   "library": "Basic",
+   "stock": 2055878,
+   "checked": "2026-12-21T02:36:32Z",
+   "reason": "preferred",
+   "refs": [
+    "C34"
    ]
   },
   "C 1u X5R+ 16V 0402 | C52923": {
@@ -357,13 +407,14 @@
    "model": "CL05A105KA5NQNC",
    "brand": "Samsung Electro-Mechanics",
    "library": "Basic",
-   "stock": 9122086,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 11578760,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "C5",
     "C17",
-    "C19"
+    "C19",
+    "C37"
    ]
   },
   "C 22u X5R+ 25V 0805 | C45783": {
@@ -373,8 +424,8 @@
    "model": "CL21A226MAQNNNE",
    "brand": "Samsung Electro-Mechanics",
    "library": "Basic",
-   "stock": 4366251,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 4266503,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "C28",
@@ -388,8 +439,8 @@
    "model": "KT-0603R",
    "brand": "Hubei KENTO Elec",
    "library": "Basic",
-   "stock": 8370282,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 9443209,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "D4",
@@ -405,11 +456,12 @@
    "model": "0402WGF0000TCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 13880559,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 13735850,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
-    "R3"
+    "R3",
+    "R53"
    ]
   },
   "R 1 1% 0603 | C22936": {
@@ -419,8 +471,8 @@
    "model": "0603WAF100KT5E",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 387098,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 326642,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R28"
@@ -433,8 +485,8 @@
    "model": "0402WGF1501TCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 1463939,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 1498140,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R8"
@@ -447,8 +499,8 @@
    "model": "0402WGF1003TCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 11906966,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 11742727,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R2",
@@ -480,8 +532,8 @@
    "model": "0402WGF1002TCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 34715892,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 35251244,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R1",
@@ -492,7 +544,10 @@
     "R34",
     "R37",
     "R38",
-    "R45"
+    "R49",
+    "R50",
+    "R51",
+    "R52"
    ]
   },
   "R 1k 1% 0402 | C11702": {
@@ -502,15 +557,15 @@
    "model": "0402WGF1001TCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 29343628,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 21101920,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R10",
     "R36",
-    "R46",
-    "R47",
-    "R48"
+    "R54",
+    "R55",
+    "R56"
    ]
   },
   "R 22 1% 0402 | C25092": {
@@ -520,8 +575,8 @@
    "model": "0402WGF220JTCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 7153629,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 7066671,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R4",
@@ -535,8 +590,8 @@
    "model": "0402WGF330JTCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 4412917,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 1115252,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R22",
@@ -550,12 +605,12 @@
    "model": "0402WGF4700TCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 2254638,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 2349454,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
-    "R43",
-    "R44"
+    "R47",
+    "R48"
    ]
   },
   "R 5.1k 1% 0402 | C25905": {
@@ -565,8 +620,8 @@
    "model": "0402WGF5101TCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Basic",
-   "stock": 3983668,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 9038506,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R31",
@@ -581,12 +636,16 @@
    "model": "0402WGF750JTCE",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "library": "Preferred",
-   "stock": 991023,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 936432,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "R6",
-    "R7"
+    "R7",
+    "R43",
+    "R44",
+    "R45",
+    "R46"
    ]
   },
   "mpn 1N4148W SOD-123 | C81598": {
@@ -596,8 +655,8 @@
    "model": "1N4148W",
    "brand": "ST(Semtech)",
    "library": "Basic",
-   "stock": 4450935,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 2935660,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "D3"
@@ -610,8 +669,8 @@
    "model": "2N7002",
    "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
    "library": "Basic",
-   "stock": 6089713,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 4670413,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "Q1",
@@ -629,8 +688,8 @@
    "model": "AO3401A",
    "brand": "Alpha & Omega Semicon",
    "library": "Basic",
-   "stock": 1170573,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 1722214,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "Q5"
@@ -643,8 +702,8 @@
    "model": "B5819W SL",
    "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
    "library": "Basic",
-   "stock": 962267,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 1501030,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "D5"
@@ -657,8 +716,8 @@
    "model": "BZT52C3V6",
    "brand": "MDD(Microdiode Semiconductor)",
    "library": "Extended",
-   "stock": 46509,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 58063,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "D1",
@@ -672,8 +731,8 @@
    "model": "MT3608",
    "brand": "XI'AN Aerosemi Tech",
    "library": "Extended",
-   "stock": 56117,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 162425,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U10"
@@ -686,8 +745,8 @@
    "model": "USBLC6-2SC6",
    "brand": "STMicroelectronics",
    "library": "Extended",
-   "stock": 39798,
-   "checked": "2026-11-23T02:16:51Z",
+   "stock": 36556,
+   "checked": "2026-12-21T02:36:32Z",
    "reason": "preferred",
    "refs": [
     "U14"

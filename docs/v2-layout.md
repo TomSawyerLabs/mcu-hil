@@ -15,8 +15,9 @@ On SharedCopper (private, sign-in needed), board and schematic together, uploade
 SharedCopper mirrors each project to its own private
 GitHub repo (daily and after each named version): [mcu-hil-carrier-kicad](https://github.com/cinderblock/mcu-hil-carrier-kicad),
 [mcu-hil-hat-kicad](https://github.com/cinderblock/mcu-hil-hat-kicad). Edits made there do not flow back into this repo.
+The carrier there predates the 2026-12-20 changes (microSD on the edge, sunken RJ45, 4 mm module connectors, eMMC).
 
-Checks on the generated boards (kicad-cli 10.0.8, 2026-12-04):
+Checks on the generated boards (kicad-cli 10.0.8; carrier 2026-12-20, HAT 2026-12-04):
 
 - DRC with schematic parity: no parity problems, no errors except the unrouted connections. The only warnings are
   silkscreen ones (reference text near the edges).
@@ -27,19 +28,27 @@ Checks on the generated boards (kicad-cli 10.0.8, 2026-12-04):
 - **Outline:** 40 × 55 mm, the module's own outline, drawn portrait as in Raspberry Pi's CM4IO footprint. 3 mm
   corner radius, centred 3 mm in from each edge, as in Raspberry Pi's CM5 3D model
   ([CM5 design files](https://rpltd.co/cm5-design-files); the datasheet drawings show the rounding but give no radius).
-- **Module side (top):** only the two DF40C connectors and the four M2.5 holes. Both are placed from Raspberry Pi's
-  CM4IO footprint (`Raspberry-Pi-4-Compute-Module`): holes on a 33 × 48 mm grid, 3.5 mm in from the edges; module pin
-  1 at (−2, −31.3) and pin 101 at (31.92, −31.3) from the bottom-left hole. J1 is module pins 1–100, J2 is 101–200
-  (numbered 1–100). The generator solved each connector's angle from three pads, so the footprint's pin 1 matches
-  the module's (this settles the DF40 orientation check).
-- **Underside:** everything else, since the 1.5 mm stack leaves no room under the module.
-  - RJ45 (J4) on the top edge between the holes, next to the Ethernet pins (module pins 3–19).
+- **Module side (top):** the two module connectors, the four M2.5 holes, and the optional eMMC. The connectors and
+  holes are placed from Raspberry Pi's CM4IO footprint (`Raspberry-Pi-4-Compute-Module`): holes on a 33 × 48 mm grid,
+  3.5 mm in from the edges; module pin 1 at (−2, −31.3) and pin 101 at (31.92, −31.3) from the bottom-left hole. J1 is
+  module pins 1–100, J2 is 101–200 (numbered 1–100). The generator solved each connector's angle from three pads, so
+  the footprint's pin 1 matches the module's.
+  - **Stack height is 4.0 mm** (Amphenol 10164227-1004A1RLF, same land pattern as Hirose's DF40C-100DS), which leaves
+    2.5 mm free under the module. Use 4 mm spacers. Low parts can go here too.
+  - eMMC (U16, option `EMMC`) is by J1's SD pins (module pins 57–73), behind the microSD slot on the other side.
+- **Underside:** everything taller.
+  - RJ45 (J4) on the top edge between the holes, next to the Ethernet pins (module pins 3–19). It sits in a notch in
+    the board and sinks 1.1 mm into it, so it stands 8.8 mm off the underside and sticks out 3 mm past the edge.
+  - Ethernet transformer (T1), 6.1 mm tall, right behind the jack: module side toward J1, cable side away from it.
   - USB-C (J3) on the right edge, above J2 so its shell pins clear J2's pads (USB is module pins 103/105).
   - microSD (J5) on the bottom edge, slot mouth 0.3 mm in from it (copper-to-edge clearance); a card sticks out 1.1 mm when in, 5.1 mm when
     ejected.
   - rpiboot button (SW1) and the four LEDs (power, activity, status, DUT reset) on the left edge.
-- **To check in the fit check:** the RJ45's and USB-C shell's through-hole pins come out on the module side, under
-  the module, with 1.5 mm of stack height.
+- **Clearance under the module** (measured on the STEP export, 2026-12-20): the RJ45's pins end 0.1 mm past the board
+  and its body stays 0.5 mm short of the module side, against 2.5 mm free. KiCad has no 3D model of the USB-C
+  receptacle; its shell tabs would have to be over 4 mm long to touch.
+- **To check in the fit check:** a CM4 on these connectors. The CM5 datasheet names them and says a CM5 fits CM4
+  carriers, but no datasheet found says outright that they mate with the CM4's Hirose plugs.
 
 ## HAT
 

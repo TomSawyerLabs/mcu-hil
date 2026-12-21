@@ -5,8 +5,8 @@ named for the 16U2 pin (DUT_PB1, DUT_PD7, ...). Power: +5V (board 5 V), +3V3 (Pi
 DUT_5V (switched DUT supply, before the shunt), DUT_VCC (after the shunt: the MCU only).
 
 Population options (independent on/off choices per build, defined with their rules in hw/options.toml): CLK, SI,
-HV, XTAL, XSW, SD. A part's option is a condition: space-separated terms that must all hold, "!X" meaning option X
-is off. The schematic's DNP flags show the build with every option on; tools/bom makes the BOM for any other mix.
+HV, XTAL, XSW, SD, EMMC. A part's option is a condition: space-separated terms that must all hold, "!X" meaning option X
+is off. The schematic's DNP flags show the default build (EMMC off, the rest on); tools/bom makes the BOM for any other mix.
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ CAP = {  # value -> (preferred LCSC, footprint, spec: what any substitute must m
     "100n": ("C1525", "C_0402_1005Metric", "C 100n X5R+ 16V 0402"),
     "1n": ("C1523", "C_0402_1005Metric", "C 1n X5R+ 50V 0402"),
     "1u": ("C52923", "C_0402_1005Metric", "C 1u X5R+ 16V 0402"),
+    "1n/2kV": ("C9196", "C_1206_3216Metric", "C 1n X7R 2000V 1206"),
     "10u": ("C19702", "C_0603_1608Metric", "C 10u X5R+ 10V 0603"),
     "10u/25V": ("C15850", "C_0805_2012Metric", "C 10u X5R+ 25V 0805"),
     "22u/25V": ("C45783", "C_0805_2012Metric", "C 22u X5R+ 25V 0805"),
@@ -316,7 +317,9 @@ def _cm_nets(csv_rows, conn: str) -> dict[str, str]:
         "Ethernet_nLED2": "ETH_nLED_SPEED", "Ethernet_nLED3": "ETH_nLED_ACT",
         "USB_P": "CM_USB_DP", "USB_N": "CM_USB_DM", "USB_OTG_ID": "CM_USB_OTG_ID",
         "SD_CLK": "SD_CLK", "SD_CMD": "SD_CMD", "SD_DAT0": "SD_DAT0", "SD_DAT1": "SD_DAT1",
-        "SD_DAT2": "SD_DAT2", "SD_DAT3": "SD_DAT3", "SD_PWR_ON": "SD_PWR_ON",
+        "SD_DAT2": "SD_DAT2", "SD_DAT3": "SD_DAT3", "SD_DAT4": "SD_DAT4", "SD_DAT5": "SD_DAT5",
+        "SD_DAT6": "SD_DAT6", "SD_DAT7": "SD_DAT7", "SD_VDD_OVERRIDE": "SD_VDD_OVERRIDE",
+        "CM4_1.8V (Output)": "+1V8", "SD_PWR_ON": "SD_PWR_ON",
         "nRPIBOOT": "nRPIBOOT", "Pi_nLED_Activity": "LED_nACT", "RUN_PG": "CM_RUN_PG",
         "GLOBAL_EN": "CM_GLOBAL_EN",
         **CM_GPIO,
@@ -332,25 +335,27 @@ def _cm_nets(csv_rows, conn: str) -> dict[str, str]:
 def sheet_cm(csv_rows) -> list[Sheet]:
     sh = Sheet("cm", "Compute Module 4/5 connectors", paper="A2")
     sh.notes = [
-        "Hirose DF40C-100DS-0.4V(51), 1.5 mm stack. CM4 and CM5 share every pin used here.",
-        "GPIO_VREF to +3V3 (3.3 V GPIO). ID_SD/ID_SC, GLOBAL_EN/PMIC_EN, EEPROM_nWP and the 1.8 V outputs are unused.",
+        "Amphenol 10164227-1004A1RLF, 4.0 mm stack: 2.5 mm free under the module. CM4 and CM5 share every pin used here.",
+        "GPIO_VREF to +3V3 (3.3 V GPIO). ID_SD/ID_SC, GLOBAL_EN/PMIC_EN, and EEPROM_nWP are unused. The 1.8 V output feeds the eMMC (option EMMC).",
         "CM5's USB-C CC pins (94/96) are left open: the carrier's own 5.1k Rd works for both CM4 and CM5",
         "(CM5 then runs without 5 A PD negotiation).",
     ]
     for conn in ("J1A", "J1B"):
-        sh.add(Part(f"mcu-hil:CM4_CM5_{conn}", f"DF40C-100DS-0.4V(51)", _cm_nets(csv_rows, conn),
-                    lcsc="C597931", mpn="DF40C-100DS-0.4V(51)", ref_prefix="J"))
+        sh.add(Part(f"mcu-hil:CM4_CM5_{conn}", "10164227-1004A1RLF", _cm_nets(csv_rows, conn),
+                    lcsc="C7435219", mpn="10164227-1004A1RLF", ref_prefix="J"))
     for net in ("CM_RUN_PG", "CM_GLOBAL_EN"):
         TP(sh, net)
     return [sh]
 
 
 def sheet_carrier_io() -> Sheet:
-    sh = Sheet("carrier_io", "Carrier: USB-C power and rpiboot, Ethernet, microSD, LEDs")
+    sh = Sheet("carrier_io", "Carrier: USB-C power and rpiboot, Ethernet, microSD or eMMC, LEDs")
     sh.notes = [
         "USB-C: 5 V input for the whole board and the CM's rpiboot/data port. Rd 5.1k on CC1/CC2 (sink).",
-        "Ethernet: 1:1 gigabit MagJack. PHY-side centre tap to GND through 100 nF; LEDs from +3V3 into the CM's open-drain nLED pins.",
+        "Ethernet: sunken RJ45 without magnetics plus a 1:1 gigabit transformer. Chip-side centre taps to GND, 100 nF each;",
+        "cable side 75R per pair into 1 nF 2 kV (Bob Smith). LEDs from +3V3 into the CM's open-drain nLED pins.",
         "microSD (CM Lite): SD power through a second TPS22918 switched by SD_PWR_ON (CM4 needs the external pull-up).",
+        "eMMC (CM Lite, option EMMC, instead of SD): VCC 3.3 V, VCCQ 1.8 V. SD_VDD_OVERRIDE to 3.3 V makes the CM signal at 1.8 V.",
     ]
     sh.add(Part("Connector:USB_C_Receptacle_USB2.0_16P", "TYPE-C-31-M-12", {
         "GND": "GND", "VBUS": "+5V", "CC1": "USBC_CC1", "CC2": "USBC_CC2", "D+": "USBC_DP", "D-": "USBC_DM",
@@ -366,13 +371,20 @@ def sheet_carrier_io() -> Sheet:
     FLAG(sh, "+5V")
     FLAG(sh, "GND")
     # Ethernet.
-    sh.add(Part("mcu-hil:HR911130C", "HR911130C", {
-        "MDI0+": "ETH_0P", "MDI0-": "ETH_0N", "MDI1+": "ETH_1P", "MDI1-": "ETH_1N",
-        "MDI2+": "ETH_2P", "MDI2-": "ETH_2N", "MDI3+": "ETH_3P", "MDI3-": "ETH_3N",
-        "TCT": "ETH_TCT", "CHS_GND": "GND", "SHIELD": "GND",
-        "LED1_A": "+3V3", "LED1_K": "ETH_LED1_K", "LED2_A": "+3V3", "LED2_K": "ETH_LED2_K",
-    }, lcsc="C50933"))
-    C(sh, "100n", "ETH_TCT")
+    sh.add(Part("mcu-hil:HX5008NL", "HX5008NLT", {
+        **{f"TD{i + 1}{pol}": f"ETH_{i}{n}" for i in range(4) for pol, n in (("+", "P"), ("-", "N"))},
+        **{f"MX{i + 1}{pol}": f"RJ_{i}{n}" for i in range(4) for pol, n in (("+", "P"), ("-", "N"))},
+        **{f"TCT{i + 1}": f"ETH_TCT{i}" for i in range(4)}, **{f"MCT{i + 1}": f"RJ_CT{i}" for i in range(4)},
+    }, lcsc="C962544"))
+    for i in range(4):
+        C(sh, "100n", f"ETH_TCT{i}")
+    for i in range(4):
+        R(sh, "75R", f"RJ_CT{i}", "RJ_BS")
+    C(sh, "1n/2kV", "RJ_BS", note="Cable-side termination, 2 kV rated")
+    sh.add(Part("mcu-hil:RJ45-5034-8P", "RJ45-5034-8P", {
+        "1": "RJ_0P", "2": "RJ_0N", "3": "RJ_1P", "6": "RJ_1N", "4": "RJ_2P", "5": "RJ_2N", "7": "RJ_3P", "8": "RJ_3N",
+        "LEDL_A": "+3V3", "LEDL_K": "ETH_LED1_K", "LEDR_A": "+3V3", "LEDR_K": "ETH_LED2_K", "SHIELD": "GND",
+    }, lcsc="C51913060", note="Heling MJ88H-B011-HLRV1-1P (C2689153) fits the same footprint, without LEDs"))
     R(sh, "470R", "ETH_LED1_K", "ETH_nLED_ACT")
     R(sh, "470R", "ETH_LED2_K", "ETH_nLED_SPEED")
     # microSD (option SD: only CM Lite modules booting from a card need it; network boot doesn't).
@@ -386,6 +398,22 @@ def sheet_carrier_io() -> Sheet:
         "DAT2": "SD_DAT2", "DAT3/CD": "SD_DAT3", "CMD": "SD_CMD", "VDD": "SD_VDD", "CLK": "SD_CLK",
         "VSS": "GND", "DAT0": "SD_DAT0", "DAT1": "SD_DAT1", "DET_A": NC, "DET_B": NC, "SHIELD": "GND",
     }, footprint="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5", lcsc="C114218", option="SD"))
+    # eMMC (option EMMC, instead of the slot: same SDIO bus). The CM has no data strobe pin, so HS200 at most.
+    emmc = "EMMC"
+    sh.add(Part("mcu-hil:eMMC_FBGA153", "KLM8G1GETF-B041", {
+        "CLK": "SD_CLK", "CMD": "SD_CMD", **{f"DAT{i}": f"SD_DAT{i}" for i in range(8)}, "~{RST}": "EMMC_RST",
+        "DS": NC, "VCC": "+3V3", "VCCQ": "+1V8", "VDDI": "EMMC_VDDI", "VSS": "GND",
+    }, lcsc="C499918", option=emmc, note="8 GB. 16 GB KLMAG1JETD-B041 (C499919) has the same pinout and size"))
+    C(sh, "1u", "EMMC_VDDI", option=emmc)
+    C(sh, "10u", "+3V3", option=emmc)
+    C(sh, "100n", "+3V3", option=emmc)
+    C(sh, "10u", "+1V8", option=emmc)
+    C(sh, "100n", "+1V8", option=emmc)
+    C(sh, "100n", "+1V8", option=emmc)
+    R(sh, "10k", "SD_CMD", "+1V8", option=emmc)
+    R(sh, "10k", "SD_DAT0", "+1V8", option=emmc, note="DAT1-7 have pull-ups inside the eMMC")
+    R(sh, "10k", "EMMC_RST", "+1V8", option=emmc)
+    R(sh, "0R", "SD_VDD_OVERRIDE", "+3V3", option=emmc, note="Forces 1.8 V signalling: never fit with the microSD slot")
     # rpiboot button and LEDs.
     sh.add(Part("Switch:SW_Push", "TS-1187A-B-A-B", {"1": "nRPIBOOT", "2": "GND"},
                 footprint="Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", lcsc="C318884",

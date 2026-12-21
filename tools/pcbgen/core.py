@@ -417,7 +417,9 @@ class Board:
         self.expect: dict[tuple[str, str], tuple[float, float]] = {}   # pads checked against KiCad's export
 
     # -- outline
-    def outline(self, w: float, h: float, r: float = 0.0) -> None:
+    def outline(self, w: float, h: float, r: float = 0.0, top: tuple = ()) -> None:
+        """Rounded rectangle. `top` is a notch in the top edge, left to right: (x, y) corners, or (x, y, r) for
+        rounded ones (a router bit leaves at least R0.5 in an inside corner). Its first and last y are 0."""
         self.w, self.h = w, h
         x0, y0 = ORIGIN
         x1, y1 = x0 + w, y0 + h
@@ -434,11 +436,24 @@ class Board:
                                [Sym("fill"), Sym("no")], lay, uid()])
             return
         m = r * (1 - math.sqrt(0.5))
-        for a, b in (((x0 + r, y0), (x1 - r, y0)), ((x1, y0 + r), (x1, y1 - r)),
+        lines, arcs, prev = [], [], (x0 + r, y0)
+        pts = [(x0 + c[0], y0 + c[1], c[2] if len(c) > 2 else 0.0) for c in top]
+        for i, (px, py, pr) in enumerate(pts):
+            start = end = (px, py)
+            if pr:   # fillet: its ends are pr along the edges to the neighbouring corners (right angles only)
+                (ax, ay), (bx, by) = [((q[0] - px) / math.dist(q[:2], (px, py)), (q[1] - py) / math.dist(q[:2], (px, py)))
+                                      for q in (pts[i - 1], pts[i + 1])]
+                start, end = (px + pr * ax, py + pr * ay), (px + pr * bx, py + pr * by)
+                k_mid = pr * (1 - math.sqrt(0.5))
+                arcs.append((start, (px + k_mid * (ax + bx), py + k_mid * (ay + by)), end))
+            lines.append((prev, start))
+            prev = end
+        lines.append((prev, (x1 - r, y0)))
+        for a, b in (*lines, ((x1, y0 + r), (x1, y1 - r)),
                      ((x1 - r, y1), (x0 + r, y1)), ((x0, y1 - r), (x0, y0 + r))):
             self.items.append([Sym("gr_line"), [Sym("start"), *map(_r, a)], [Sym("end"), *map(_r, b)], stroke, lay,
                                uid()])
-        for s, mid, e in (((x0, y0 + r), (x0 + m, y0 + m), (x0 + r, y0)),
+        for s, mid, e in (*arcs, ((x0, y0 + r), (x0 + m, y0 + m), (x0 + r, y0)),
                           ((x1 - r, y0), (x1 - m, y0 + m), (x1, y0 + r)),
                           ((x1, y1 - r), (x1 - m, y1 - m), (x1 - r, y1)),
                           ((x0 + r, y1), (x0 + m, y1 - m), (x0, y1 - r))):
@@ -506,7 +521,7 @@ class Board:
     # -- everything else
     def scratch(self, side: str, width: float = 70.0) -> None:
         """Pack every unplaced part beside the board (to its right), one block per sheet."""
-        order = {k: i for i, k in enumerate(("U", "Q", "Y", "L", "D", "SW", "JP", "J", "R", "C", "TP", "H"))}
+        order = {k: i for i, k in enumerate(("U", "T", "Q", "Y", "L", "D", "SW", "JP", "J", "R", "C", "TP", "H"))}
 
         def key(p: Placed):
             stem = p.comp.ref.rstrip("0123456789")

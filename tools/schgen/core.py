@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import tomllib
 import uuid as uuidlib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -22,6 +23,8 @@ from .sexpr import Sym, dumps, find
 SCH_VERSION = 20260306
 GEN_VERSION = "10.0"
 GRID = 2.54
+OPTIONS = tomllib.loads(
+    (Path(__file__).resolve().parents[2] / "hw" / "options.toml").read_text(encoding="utf-8"))["options"]
 
 # Nets drawn with KiCad power symbols. Everything else gets labels.
 POWER_SYMBOLS = {
@@ -80,8 +83,9 @@ class Sheet:
 
 
 def default_fitted(option: str) -> bool:
-    """The schematic's own DNP shows the build with every option on. Other builds: tools/bom."""
-    return not any(t.startswith("!") for t in option.split())
+    """The schematic's own DNP shows the default build: every option on but those marked default = false in
+    hw/options.toml. Other builds: tools/bom."""
+    return all(OPTIONS[t.removeprefix("!")].get("default", True) != t.startswith("!") for t in option.split())
 
 
 class DesignError(Exception):

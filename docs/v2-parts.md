@@ -74,9 +74,12 @@ The HV option also needs the clock-override buffer (SN74LV1T126) fitted, because
 
 | Function | Part | LCSC | Lib | Stock | $ | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| CM connectors | Hirose DF40C-100DS-0.4V(51) | C597931 | Ext | 174 (2026-11-13) | 0.97 | ×2. 1.5 mm stack height. The 3 mm version DF40HC(3.0) has only 4 in stock. |
-| Ethernet | HanRun HR911130C (gigabit magjack, LEDs) | C50933 | Ext | 7694 | 2.86 | 10/100 alternative: HR911105A C12074 (50.6k) |
+| CM connectors | Amphenol 10164227-1004A1RLF | C7435219 | Ext | 318 (2026-12-20) | 3.00 | ×2. 4.0 mm stack, 2.5 mm free under the module. Named in the CM5 datasheet; same land pattern as Hirose DF40C-100DS (C597931, 1.5 mm, no room for through-hole pins). |
+| Ethernet jack | JXTCONN RJ45-5034-8P (sunken, LEDs, no magnetics) | C51913060 | Ext | 199 (2026-12-20) | 1.08 | 8.8 mm off the board. Without LEDs, same footprint: Heling MJ88H-B011-HLRV1-1P C2689153 (457). |
+| Ethernet transformer | Pulse HX5008NLT | C962544 | Ext | 8480 (2026-12-20) | 1.81 | Gigabit, 6.1 mm tall |
+| Bob Smith capacitor | 1 nF 2 kV 1206 | C9196 | Basic | | | |
 | microSD | Hirose DM3AT-SF-PEJM5 | C114218 | Ext | 14.8k | 1.39 | Same family the Pi uses. Optional (option `SD`): network boot needs no card. |
+| eMMC | Samsung KLM8G1GETF-B041 (8 GB) | C499918 | Ext | 847 (2026-12-20) | 17.59 | Option `EMMC`, off by default, instead of `SD`. 16 GB: KLMAG1JETD-B041 C499919, same pinout and size. |
 | rpiboot button | TS-1187A-B-A-B | C318884 | Basic | 829k | 0.02 | nRPIBOOT |
 
 ## HAT only
@@ -103,10 +106,8 @@ The HV option also needs the clock-override buffer (SN74LV1T126) fitted, because
    global-sourcing pre-order (it showed 81 more pre-orderable), or consigned parts.
 2. **Extended parts:** about 24 unique extended parts, so roughly $75 of loading fees per order. Fine for
    prototypes. Later, swap to Basic parts where one fits.
-3. **Fit (CM carrier):** with a 1.5 mm stack, the module covers the whole top side, so nearly all parts go on
-   the bottom. Through-hole pins (RJ45, USB-C shell) poke into the CM side and have to land where the module's
-   underside is clear. The layout fit check needs the CM4/CM5 keep-out drawings. If it doesn't fit, the fallback
-   is the 3 mm connector, which has no stock now.
+3. **Fit (CM carrier):** the 4 mm connectors leave 2.5 mm under the module, enough for through-hole pin ends and low
+   parts; taller parts go on the underside. The RJ45 (199) and the connectors (318) are the thin stocks here.
 4. **INA228 is out of stock** (2026-11-13), so the INA226 is fitted. Pinouts match (checked: KiCad symbols and TI tables).
 5. **To verify in datasheets during schematic work:** the TXU0304 direction pin-out; SN74LV1T126 V_IH at 5 V
    (should be TTL-level); TCA6416A port behaviour when VCCP is off; GPCLK0 on GPIO4 under RP1.

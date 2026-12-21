@@ -850,7 +850,7 @@
 	)
 	(sheet
 		(at 25.4 185.42)
-		(size 60.96 109.22)
+		(size 60.96 121.92)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -871,7 +871,7 @@
 			)
 		)
 		(property "Sheetfile" "cm.kicad_sch"
-			(at 25.4 295.24 0)
+			(at 25.4 307.94 0)
 			(effects
 				(font (size 1.27 1.27))
 				(justify left top)
@@ -1149,16 +1149,56 @@
 				(justify right)
 			)
 		)
-		(pin "SD_PWR_ON" bidirectional
+		(pin "SD_DAT4" bidirectional
 			(at 86.36 274.32 0)
+			(uuid "68bee773-457a-5478-9c44-7c6925fc5390")
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+		)
+		(pin "SD_DAT5" bidirectional
+			(at 86.36 276.86 0)
+			(uuid "1aeffe86-1f9a-5fdf-87ef-1dba5d2fd73d")
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+		)
+		(pin "SD_DAT6" bidirectional
+			(at 86.36 279.4 0)
+			(uuid "78aca585-a478-56f8-9d5b-41dc51a388d4")
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+		)
+		(pin "SD_DAT7" bidirectional
+			(at 86.36 281.94 0)
+			(uuid "381aa960-748a-55b4-ae97-a4cb88d09eb3")
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+		)
+		(pin "SD_PWR_ON" bidirectional
+			(at 86.36 284.48 0)
 			(uuid "17750509-2390-573e-834d-66d205d98ccd")
 			(effects
 				(font (size 1.27 1.27))
 				(justify right)
 			)
 		)
+		(pin "SD_VDD_OVERRIDE" bidirectional
+			(at 86.36 287.02 0)
+			(uuid "b6ab8994-c89b-585d-b341-8ce7d750426b")
+			(effects
+				(font (size 1.27 1.27))
+				(justify right)
+			)
+		)
 		(pin "SI_CLK_OE" bidirectional
-			(at 86.36 276.86 0)
+			(at 86.36 289.56 0)
 			(uuid "d058da6f-1a19-5233-9ace-6c342928b638")
 			(effects
 				(font (size 1.27 1.27))
@@ -1166,7 +1206,7 @@
 			)
 		)
 		(pin "STATUS_LED" bidirectional
-			(at 86.36 279.4 0)
+			(at 86.36 292.1 0)
 			(uuid "4aa0f0a3-478f-5c0c-b9f0-c94493c41ea1")
 			(effects
 				(font (size 1.27 1.27))
@@ -1174,7 +1214,7 @@
 			)
 		)
 		(pin "UART_OE" bidirectional
-			(at 86.36 281.94 0)
+			(at 86.36 294.64 0)
 			(uuid "60ca00e1-10c4-54a3-9076-a36f85b0533c")
 			(effects
 				(font (size 1.27 1.27))
@@ -1182,7 +1222,7 @@
 			)
 		)
 		(pin "USB_S0" bidirectional
-			(at 86.36 284.48 0)
+			(at 86.36 297.18 0)
 			(uuid "cb054259-1990-5d7b-ac23-874b4d6a8493")
 			(effects
 				(font (size 1.27 1.27))
@@ -1190,7 +1230,7 @@
 			)
 		)
 		(pin "USB_S1" bidirectional
-			(at 86.36 287.02 0)
+			(at 86.36 299.72 0)
 			(uuid "a707e5a0-3181-56a6-82a3-fbcc7eb8e9ff")
 			(effects
 				(font (size 1.27 1.27))
@@ -1198,7 +1238,7 @@
 			)
 		)
 		(pin "XTAL_DISCONNECT" bidirectional
-			(at 86.36 289.56 0)
+			(at 86.36 302.26 0)
 			(uuid "c9c907c0-9b95-54a4-bd03-68d2517e4a52")
 			(effects
 				(font (size 1.27 1.27))
@@ -1206,7 +1246,7 @@
 			)
 		)
 		(pin "nRPIBOOT" bidirectional
-			(at 86.36 292.1 0)
+			(at 86.36 304.8 0)
 			(uuid "5ad8605a-0a81-5c21-a375-b44652e8c78c")
 			(effects
 				(font (size 1.27 1.27))
@@ -1223,7 +1263,7 @@
 	)
 	(sheet
 		(at 193.04 186.69)
-		(size 60.96 58.42)
+		(size 60.96 71.12)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -1236,7 +1276,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "8c6782f7-d448-5fba-9776-9c1b51ae3177")
-		(property "Sheetname" "Carrier: USB-C power and rpiboot, Ethernet, microSD, LEDs"
+		(property "Sheetname" "Carrier: USB-C power and rpiboot, Ethernet, microSD or eMMC, LEDs"
 			(at 193.04 185.99 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -1244,7 +1284,7 @@
 			)
 		)
 		(property "Sheetfile" "carrier_io.kicad_sch"
-			(at 193.04 245.71 0)
+			(at 193.04 258.41 0)
 			(effects
 				(font (size 1.27 1.27))
 				(justify left top)
@@ -1386,16 +1426,56 @@
 				(justify left)
 			)
 		)
-		(pin "SD_PWR_ON" bidirectional
+		(pin "SD_DAT4" bidirectional
 			(at 193.04 232.41 180)
+			(uuid "e53a8172-2a18-585c-96fa-c9b4481bd6cc")
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(pin "SD_DAT5" bidirectional
+			(at 193.04 234.95 180)
+			(uuid "96d32288-48f1-52bd-ad62-3f663322d73b")
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(pin "SD_DAT6" bidirectional
+			(at 193.04 237.49 180)
+			(uuid "6f915e74-b09d-52e5-9702-b60b1f6afb22")
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(pin "SD_DAT7" bidirectional
+			(at 193.04 240.03 180)
+			(uuid "66539b73-a5b2-5e83-bb07-0957485c52bb")
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(pin "SD_PWR_ON" bidirectional
+			(at 193.04 242.57 180)
 			(uuid "5612738a-6bc8-54ae-b1a5-d0be134fefa4")
 			(effects
 				(font (size 1.27 1.27))
 				(justify left)
 			)
 		)
+		(pin "SD_VDD_OVERRIDE" bidirectional
+			(at 193.04 245.11 180)
+			(uuid "2ed2e3c1-f640-5600-b539-a3f7b01d7f0f")
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
 		(pin "STATUS_LED" bidirectional
-			(at 193.04 234.95 180)
+			(at 193.04 247.65 180)
 			(uuid "8bbcdfa6-24ba-5141-aab7-2226d70ac7be")
 			(effects
 				(font (size 1.27 1.27))
@@ -1403,7 +1483,7 @@
 			)
 		)
 		(pin "USBC_DM" bidirectional
-			(at 193.04 237.49 180)
+			(at 193.04 250.19 180)
 			(uuid "3aa08962-93fc-55fd-92cb-21d8eb58bd81")
 			(effects
 				(font (size 1.27 1.27))
@@ -1411,7 +1491,7 @@
 			)
 		)
 		(pin "USBC_DP" bidirectional
-			(at 193.04 240.03 180)
+			(at 193.04 252.73 180)
 			(uuid "4eae2c81-6d97-5685-bfff-40f16226cef3")
 			(effects
 				(font (size 1.27 1.27))
@@ -1419,7 +1499,7 @@
 			)
 		)
 		(pin "nRPIBOOT" bidirectional
-			(at 193.04 242.57 180)
+			(at 193.04 255.27 180)
 			(uuid "1990f33f-ecb5-5856-95e2-02599fb7ae01")
 			(effects
 				(font (size 1.27 1.27))
@@ -1766,15 +1846,15 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a9f4f20-a023-54be-bae4-1d9fbe20e879")
+		(uuid "1b7a439c-8ada-5ef9-ae44-3d719491513e")
 	)
-	(label "SD_PWR_ON"
+	(label "SD_DAT4"
 		(at 193.04 232.41 180)
 		(effects
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "39091f35-3073-5054-b822-af8093158dc7")
+		(uuid "9726d8fd-2c5d-5d96-b186-e71ec2e5eed8")
 	)
 	(wire
 		(pts
@@ -1785,10 +1865,105 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "bd39e69c-b34a-5c76-bd95-e502eedb8866")
+	)
+	(label "SD_DAT5"
+		(at 193.04 234.95 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "bb886ee7-3008-5465-9fdd-a37209851fb3")
+	)
+	(wire
+		(pts
+			(xy 193.04 237.49)
+			(xy 124.46 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62236674-12d0-5c11-9a1e-64083cdbb46c")
+	)
+	(label "SD_DAT6"
+		(at 193.04 237.49 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "2805b14f-1885-591e-99dc-5d11648667d6")
+	)
+	(wire
+		(pts
+			(xy 193.04 240.03)
+			(xy 129.54 240.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98474299-7ae8-5b1f-a86b-c66259eb0640")
+	)
+	(label "SD_DAT7"
+		(at 193.04 240.03 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "7b150d0a-5a09-54b9-a7ac-083a788b73ae")
+	)
+	(wire
+		(pts
+			(xy 193.04 242.57)
+			(xy 132.08 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a9f4f20-a023-54be-bae4-1d9fbe20e879")
+	)
+	(label "SD_PWR_ON"
+		(at 193.04 242.57 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "39091f35-3073-5054-b822-af8093158dc7")
+	)
+	(wire
+		(pts
+			(xy 193.04 245.11)
+			(xy 134.62 245.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17777339-afeb-591b-9ba0-b9891bf0ef14")
+	)
+	(label "SD_VDD_OVERRIDE"
+		(at 193.04 245.11 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "2686c05f-fa55-5c4b-a0f4-25b1bad15405")
+	)
+	(wire
+		(pts
+			(xy 193.04 247.65)
+			(xy 137.16 247.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "d3929621-c06d-5fa9-8f6d-4b019bcc171e")
 	)
 	(label "STATUS_LED"
-		(at 193.04 234.95 180)
+		(at 193.04 247.65 180)
 		(effects
 			(font (size 1.27 1.27))
 			(justify right bottom)
@@ -1797,8 +1972,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 237.49)
-			(xy 101.6 237.49)
+			(xy 193.04 250.19)
+			(xy 101.6 250.19)
 		)
 		(stroke
 			(width 0)
@@ -1808,8 +1983,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 240.03)
-			(xy 104.14 240.03)
+			(xy 193.04 252.73)
+			(xy 104.14 252.73)
 		)
 		(stroke
 			(width 0)
@@ -1819,8 +1994,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 242.57)
-			(xy 101.6 242.57)
+			(xy 193.04 255.27)
+			(xy 99.06 255.27)
 		)
 		(stroke
 			(width 0)
@@ -1829,7 +2004,7 @@
 		(uuid "7ce2bc8c-ab96-5602-a80b-40f12b14f800")
 	)
 	(label "nRPIBOOT"
-		(at 193.04 242.57 180)
+		(at 193.04 255.27 180)
 		(effects
 			(font (size 1.27 1.27))
 			(justify right bottom)
@@ -2287,12 +2462,67 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a4d60e81-cf33-59b6-9b97-deb599c2f4c8")
+		(uuid "53d9dedf-0e14-5b66-8f07-4d432869bf78")
 	)
 	(wire
 		(pts
 			(xy 86.36 276.86)
-			(xy 167.64 276.86)
+			(xy 114.3 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29e9fba4-04e1-575a-bb37-5ad6b79d8721")
+	)
+	(wire
+		(pts
+			(xy 86.36 279.4)
+			(xy 124.46 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14a89e28-0920-5260-9f61-4d94c68b044c")
+	)
+	(wire
+		(pts
+			(xy 86.36 281.94)
+			(xy 129.54 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b11408db-c486-524d-bc75-79ccf10bf19c")
+	)
+	(wire
+		(pts
+			(xy 86.36 284.48)
+			(xy 132.08 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4d60e81-cf33-59b6-9b97-deb599c2f4c8")
+	)
+	(wire
+		(pts
+			(xy 86.36 287.02)
+			(xy 134.62 287.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3dcabdd7-86d0-542f-ad46-965e0bc68907")
+	)
+	(wire
+		(pts
+			(xy 86.36 289.56)
+			(xy 167.64 289.56)
 		)
 		(stroke
 			(width 0)
@@ -2302,8 +2532,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 279.4)
-			(xy 114.3 279.4)
+			(xy 86.36 292.1)
+			(xy 137.16 292.1)
 		)
 		(stroke
 			(width 0)
@@ -2313,8 +2543,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 281.94)
-			(xy 157.48 281.94)
+			(xy 86.36 294.64)
+			(xy 157.48 294.64)
 		)
 		(stroke
 			(width 0)
@@ -2324,8 +2554,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 284.48)
-			(xy 106.68 284.48)
+			(xy 86.36 297.18)
+			(xy 106.68 297.18)
 		)
 		(stroke
 			(width 0)
@@ -2335,8 +2565,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 287.02)
-			(xy 111.76 287.02)
+			(xy 86.36 299.72)
+			(xy 111.76 299.72)
 		)
 		(stroke
 			(width 0)
@@ -2346,8 +2576,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 289.56)
-			(xy 175.26 289.56)
+			(xy 86.36 302.26)
+			(xy 175.26 302.26)
 		)
 		(stroke
 			(width 0)
@@ -2357,8 +2587,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 292.1)
-			(xy 101.6 292.1)
+			(xy 86.36 304.8)
+			(xy 99.06 304.8)
 		)
 		(stroke
 			(width 0)
@@ -4177,12 +4407,67 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "dfedb871-a086-51b2-92e2-f8556de07c64")
+	)
+	(wire
+		(pts
+			(xy 114.3 234.95)
+			(xy 114.3 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bfd795c-c9ae-5999-8cf4-5944bf35db86")
+	)
+	(wire
+		(pts
+			(xy 124.46 237.49)
+			(xy 124.46 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dde93417-e5c8-50a1-86d6-b8002054017e")
+	)
+	(wire
+		(pts
+			(xy 129.54 240.03)
+			(xy 129.54 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56f56d8e-19ca-56d0-9b32-3e76badcae66")
+	)
+	(wire
+		(pts
+			(xy 132.08 242.57)
+			(xy 132.08 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "fb1df2bd-43dc-5fad-9d0d-258c9fedfd3c")
 	)
 	(wire
 		(pts
+			(xy 134.62 245.11)
+			(xy 134.62 287.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df936cca-3c0e-57fa-b229-12d1b27951a0")
+	)
+	(wire
+		(pts
 			(xy 167.64 100.33)
-			(xy 167.64 276.86)
+			(xy 167.64 289.56)
 		)
 		(stroke
 			(width 0)
@@ -4192,8 +4477,8 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 234.95)
-			(xy 114.3 279.4)
+			(xy 137.16 247.65)
+			(xy 137.16 292.1)
 		)
 		(stroke
 			(width 0)
@@ -4226,7 +4511,7 @@
 	(wire
 		(pts
 			(xy 157.48 72.39)
-			(xy 157.48 281.94)
+			(xy 157.48 294.64)
 		)
 		(stroke
 			(width 0)
@@ -4237,7 +4522,7 @@
 	(wire
 		(pts
 			(xy 101.6 160.02)
-			(xy 101.6 237.49)
+			(xy 101.6 250.19)
 		)
 		(stroke
 			(width 0)
@@ -4248,7 +4533,7 @@
 	(wire
 		(pts
 			(xy 104.14 162.56)
-			(xy 104.14 240.03)
+			(xy 104.14 252.73)
 		)
 		(stroke
 			(width 0)
@@ -4259,7 +4544,7 @@
 	(wire
 		(pts
 			(xy 106.68 165.1)
-			(xy 106.68 284.48)
+			(xy 106.68 297.18)
 		)
 		(stroke
 			(width 0)
@@ -4270,7 +4555,7 @@
 	(wire
 		(pts
 			(xy 111.76 167.64)
-			(xy 111.76 287.02)
+			(xy 111.76 299.72)
 		)
 		(stroke
 			(width 0)
@@ -4281,7 +4566,7 @@
 	(wire
 		(pts
 			(xy 175.26 91.44)
-			(xy 175.26 289.56)
+			(xy 175.26 302.26)
 		)
 		(stroke
 			(width 0)
@@ -4291,8 +4576,8 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 242.57)
-			(xy 101.6 292.1)
+			(xy 99.06 255.27)
+			(xy 99.06 304.8)
 		)
 		(stroke
 			(width 0)

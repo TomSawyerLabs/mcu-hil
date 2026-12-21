@@ -47,7 +47,7 @@ work on arrival.
   Waveshare CM4-NANO carrier.
 - **Power input:** no secondary power input. CM carrier: USB-C (power + rpiboot).
   **No PoE in this version** (user, 2026-11-11: skip it; it didn't fit at 55 × 40 mm anyway).
-  Plain RJ45 magjack. HAT: powered by the Pi only. Its USB-C is a **data**
+  Plain RJ45 magjack (since 2026-12-20 a sunken jack plus a transformer). HAT: powered by the Pi only. Its USB-C is a **data**
   connection to the Pi through a short loopback cable, so the HAT never back-feeds the Pi's 5 V.
 - **Target voltage:** whatever is easiest to run. The main target is each part's standard,
   officially supported operating modes. Special boards may later push overclocking or power-draw limits.
@@ -132,7 +132,9 @@ work on arrival.
      DF40s (from Raspberry Pi's CM4IO footprint), HAT header, edge connectors, button and LEDs; the rest in a
      scratch area per sheet. DRC with schematic parity clean apart from unrouted nets and silk warnings.
      The boards are hand-edited from here on.
-   - Next, carrier only (HAT paused): place the scratch parts, fit check, route.
+   - Done 2026-12-20: microSD on the board edge; sunken RJ45 with a separate transformer, 4 mm module connectors, and
+    the eMMC option (user: "yes"). `pcbgen carrier --overwrite` rebuilt the board, which had no hand edits yet.
+  - Next, carrier only (HAT paused): place the scratch parts, fit check, route.
 7. DRC/ERC, JLC DFM check, BOM/CPL generation (`tools/bom`, see `plans/dynamic-bom.md`; BOM done, CPL after layout), order review with user.
 
 ## Findings / gotchas
@@ -148,24 +150,24 @@ work on arrival.
   - `kicad-cli pcb export ipcd356` gives KiCad's own pad coordinates (0.0001 inch, y up, its own origin), which
     is how the generator checks its placement math.
   - Board design rules live in the `.kicad_pro`; schgen now keeps everything in it except the sheet list.
-- **Storage and low-profile Ethernet research (2026-12-20; proposal, waiting on the user's yes).** User: uSD must be
-  on the edge (done), maybe eMMC as a second placement option in the same spot, and the CM4-NANO's thinner RJ45.
+- **Storage and low-profile Ethernet (2026-12-20; approved by the user and built).** User: uSD on the edge, eMMC as a
+  second placement option, and the CM4-NANO's thinner RJ45.
   - The NANO's jack (Waveshare CM4-NANO-B schematic and STEP): a sunken RJ45 **without** magnetics in a board cutout,
-    plus a separate 24-pin gigabit transformer (HULYN TGE-2401SR; not stocked at JLC). The jack is 16.1 × 15.8 × 9.8 mm:
-    7.9 mm above the board, 0.3 mm past it on the module side. No maker or part number is given for it.
-    The NANO uses the 3 mm-stack connector (DF40HC(3.0)).
-  - Similar jacks at JLC (sunken, shielded, with LEDs, 16.2 × 15.2 × 11.1 mm overall): SMD RCH RC01812 C708645 (1474),
-    through-hole Heling MJ88B-B011-RVL11-P C501462 (6567), RCH RC01835 C708648 (3864). **How deep they sink is not
-    confirmed**: LCSC's datasheets need a browser. Transformer: Pulse HX5008NLT C962544 (8480), 15.1 mm wide.
-  - The 1.5 mm stack has 0 mm clearance under the module (CM4 and CM5 datasheets), so nothing may come through to that
-    side, today's RJ45 and USB-C pins included. Taller: Amphenol 10164227-1004A1RLF C7435219 (318, $3.00 each, 4.0 mm
-    stack, 2.5 mm clearance; named in the CM5 datasheet; check that it mates with CM4), or DF40HC(3.0) C6932320 (71).
-  - eMMC only works with Lite modules, like the uSD. CM4 Lite and CM5 Lite bring out SD_DAT0-7 and SD_VDD_OVERRIDE
-    (1.8 V signalling). Parts: Samsung KLM4G1FETE 4 GB C500273 (2100, $16.35, 10 × 11 mm), KLM8G1GETF 8 GB C499918
-    (850, $17.59, 11.5 × 13 mm), KLMAG1JETD 16 GB C499919 (986, $19.60).
-  - Overlapping them: the 10 × 11 mm eMMC fits between the DM3AT slot's pads. The 11.5 × 13 mm ones fit across but stick
-    out about 0.3 mm past the edge unless the slot moves in. Balls must avoid the slot's no-pad zones, and the solder
-    stencil has to be made per build so the unfitted part's pads get no paste.
+    plus a separate 24-pin gigabit transformer (HULYN TGE-2401SR; not stocked at JLC). 7.9 mm above the board. No maker
+    or part number is given for it. The NANO uses the 3 mm-stack connector (DF40HC(3.0)).
+  - **Sink depth decides which jack fits.** RCH RC01812 C708645 and Heling C501462 (my first candidates) sink 4.2 mm, so
+    they would stick out 2.6 mm on the module side of a 1.6 mm board; only 2.5 mm is free. Rejected.
+    **Fitted: JXTCONN RJ45-5034-8P C51913060**: sinks 1.1 mm, 8.8 mm above the board, LEDs. Only 199 in stock; Heling
+    C2689153 has the same footprint without LEDs. Transformer: Pulse HX5008NLT C962544.
+  - The old 1.5 mm stack had 0 mm clearance under the module (CM4 and CM5 datasheets), so no pin
+    could come through the board there. **Fitted: Amphenol 10164227-1004A1RLF C7435219**, 4.0 mm stack. That it mates with a
+    CM4 is inferred (named in the CM5 datasheet, CM5 fits CM4 carriers, same land pattern), not documented.
+  - eMMC only works with Lite modules, like the uSD. Network boot needs neither. SD_DAT0-7 and SD_VDD_OVERRIDE are on the
+    module connectors. Samsung's VCCQ is 1.8 V only on this family.
+  - The eMMC went **on the module side**, not in the slot's spot as first suggested: 2.5 mm is room enough, the
+    footprints don't overlap, and no per-build stencil is needed.
+  - Checks: ERC clean; DRC with parity 0 errors apart from unrouted nets; BOM builds for default, `--without SD`, and
+    `--with EMMC --without SD`; `--with EMMC` alone is refused; clearance measured on the STEP export.
 - **The SharedCopper edits of 2026-12-15 to 2026-12-18** (25 PCB versions) were SolidWorks sync tests; the footprints and
   drawing counts ended up the same as the 2026-12-10 upload.
 - **SharedCopper can't add a board to a project uploaded without one** ("this project has no board (an import
@@ -175,7 +177,7 @@ work on arrival.
   - **SN74AXC4T774 is 3.6 V max**, so it's unusable for 5 V AVRs. LVC2T45/LXC2T45 have no OE.
     LVC8T245 has a single DIR for all bits. The fit is TI **TXU0304 / TXU0202**: fixed direction, OE, Ioff, 1.08–5.5 V.
   - **ATmega16U2 stock at JLC is thin** (84 TQFP), and so is the whole xU2 family.
-  - **DF40HC(3.0) (3 mm stack) has 4 in stock.** Plan on DF40C (1.5 mm), which means the CM covers the whole top side.
+  - ~~DF40C (1.5 mm stack)~~: replaced by the 4 mm Amphenol connector (2026-12-20, see the storage finding above).
   - **Correction (2026-11-12):** the 16U2's HVPP entry has no 20–60 µs window. That window is ATtiny HVSP.
     16U2 HVPP: VCC 4.5–5.5 V, XTAL1 ×6, Prog_enable 0000, then 12 V (datasheet doc7799 §25.7.1). Linux can sequence it.
   - **HVPP needs VCC 4.5–5.5 V**, not just 12 V on RESET: §25.7.1 step 1 and Table 26-9 ("VCC = 5V ± 10%").
@@ -201,8 +203,7 @@ work on arrival.
     - CM USB_OTG_ID: internal pull-up = device; grounded = host. Driven from USB_S0 through a 2N7002.
     - HAT+ spec: 3.9k pull-ups on ID_SD/ID_SC only; EEPROM WP 1k pull-up; must be safe in STANDBY (5 V without 3.3 V).
     - LCSC's datasheet links need a browser (curl gets an HTML shell). `easyeda2kicad` fetches JLC symbols and
-      footprints directly; used for TS3USB221A (RSE), HR911130C and the SWPA4030 inductor. HR911130C LED pins were
-      decoded from the JLC symbol's drawing.
+      footprints directly; used for TS3USB221A (RSE) and the SWPA4030 inductor.
     - KiCad 10 schematic format: version 20260306. (No longer used: options replaced variants, 2026-11-20.)
       Variants live in each symbol instance:
       `(path ... (reference ..) (unit 1) (variant (name "no HV") (dnp yes)))`, and in the project file under
@@ -253,8 +254,10 @@ work on arrival.
 - [x] KiCad ERC (clean) and PDF export (user OK'd kicad-cli, 2026-11-13). kicad-cli writes `.kicad_prl`; now gitignored.
 - [ ] User review of the carrier's schematic and interface placement.
 - [x] Initial layouts: outlines, interface parts placed, rest in scratch (`tools/pcbgen`, 2026-12-04).
+- [x] Carrier: sunken RJ45 and transformer, 4 mm module connectors, eMMC option (2026-12-20).
+- [ ] Carrier: upload the new version to SharedCopper.
 - [ ] Carrier: place the scratch parts and route.
-- [ ] Fit check: CM connectors, RJ45, USB-C, microSD, MCU, USB switch and power meter on 55 × 40 mm (likely both sides).
+- [ ] Fit check (try a real CM4 on the 4 mm connectors before a batch order): CM connectors, RJ45, USB-C, microSD, MCU, USB switch and power meter on 55 × 40 mm (likely both sides).
 - [ ] HAT: paused 2026-12-20. Remaining: review, place the scratch parts, route, DRC/DFM.
 
 ## Open questions for the user
