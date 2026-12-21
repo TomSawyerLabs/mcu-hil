@@ -1,6 +1,7 @@
 # v2 layout
 
 Initial layouts for both boards: `hw/carrier/mcu-hil-carrier.kicad_pcb` and `hw/hat/mcu-hil-hat.kicad_pcb`.
+The HAT is paused (2026-12-20) while the carrier is finished.
 They hold the outline, the mounting holes and the parts whose position the outside world fixes. Every other part
 waits in a scratch area to the right of the board (layer `User.Comments` labels name each sheet's block),
 already on the side it will go on. Nothing is routed yet.

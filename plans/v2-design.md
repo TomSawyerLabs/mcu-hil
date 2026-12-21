@@ -30,6 +30,9 @@ work on arrival.
 - **KiCad** for v2.
 - **JLCPCB assembly**: every part has an LCSC number and is generally in stock
   (prefer JLC Basic parts; Extended is OK when needed). BOM + CPL ready for JLC.
+- **The HAT is paused; finish the carrier first** (user, 2026-12-20). No HAT review, placement, routing or ordering
+  until the user picks it up again. Its schematic and starting layout stay in the repo, and the shared circuit in
+  `tools/schgen` still covers both boards.
 - **Two variants, same GPIO map** where possible: CM4/CM5 carrier and Pi HAT.
   The carrier is the priority (it can have USB connections to the DUT).
   A USB cable between a Pi B and the HAT is an acceptable fallback for the HAT.
@@ -129,7 +132,7 @@ work on arrival.
      DF40s (from Raspberry Pi's CM4IO footprint), HAT header, edge connectors, button and LEDs; the rest in a
      scratch area per sheet. DRC with schematic parity clean apart from unrouted nets and silk warnings.
      The boards are hand-edited from here on.
-   - Next: place the scratch parts (carrier first), fit check, route.
+   - Next, carrier only (HAT paused): place the scratch parts, fit check, route.
 7. DRC/ERC, JLC DFM check, BOM/CPL generation (`tools/bom`, see `plans/dynamic-bom.md`; BOM done, CPL after layout), order review with user.
 
 ## Findings / gotchas
@@ -228,10 +231,11 @@ work on arrival.
 - [x] User review of the parts list ("parts seem fine", 2026-11-13).
 - [x] Schematic generator (`tools/schgen/`) and first full draft of both boards (2026-11-13).
 - [x] KiCad ERC (clean) and PDF export (user OK'd kicad-cli, 2026-11-13). kicad-cli writes `.kicad_prl`; now gitignored.
-- [ ] User review of the schematic.
+- [ ] User review of the carrier's schematic and interface placement.
 - [x] Initial layouts: outlines, interface parts placed, rest in scratch (`tools/pcbgen`, 2026-12-04).
-- [ ] Place the scratch parts and route (carrier first).
+- [ ] Carrier: place the scratch parts and route.
 - [ ] Fit check: CM connectors, RJ45, USB-C, microSD, MCU, USB switch and power meter on 55 × 40 mm (likely both sides).
+- [ ] HAT: paused 2026-12-20. Remaining: review, place the scratch parts, route, DRC/DFM.
 
 ## Open questions for the user
 

@@ -13,7 +13,7 @@ Each variant is a complete board with its MCU(s) on it. They share schematic she
 
 - **CM4/CM5 carrier** (primary): same 55 × 40 mm outline as the Compute Module, so they stack.
   USB-C for power and rpiboot, Ethernet for network boot, microSD.
-- **Pi HAT**: for 40-pin Raspberry Pi boards. Powered by the Pi; its USB-C is a data link back to
+- **Pi HAT** (paused while the carrier is finished): for 40-pin Raspberry Pi boards. Powered by the Pi; its USB-C is a data link back to
   the Pi through a short loopback cable.
 
 Designed in KiCad. Every part has an LCSC part number and is chosen to be in stock, so boards can be
