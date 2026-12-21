@@ -117,8 +117,8 @@ HV needs CLK, because HVPP clocks XTAL1 through the GPCLK0 buffer (user OK'd, 20
 
 - ~~KiCad ERC~~: clean on both boards (kicad-cli 10.0.6, 2026-11-13), and KiCad's netlists match the generator's.
   View in the browser (KiCanvas, reads `master` on GitHub): [carrier](https://kicanvas.org/?github=https://github.com/TomSawyerLabs/mcu-hil/tree/master/hw/carrier), [HAT](https://kicanvas.org/?github=https://github.com/TomSawyerLabs/mcu-hil/tree/master/hw/hat).
-  Also on SharedCopper (private, collaborative editing), schematic and board, uploaded from `9cc62fd` on
-  2026-12-10 with `hw/lib` copied in as `lib/`: [carrier](https://app.sharedcopper.com/cameron/mcu-hil-carrier),
+  Also on SharedCopper (private, collaborative editing), schematic and board (carrier from `69223c1`, 2026-12-20;
+  HAT from `9cc62fd`, 2026-12-10) with `hw/lib` copied in as `lib/`: [carrier](https://app.sharedcopper.com/cameron/mcu-hil-carrier),
   [HAT](https://app.sharedcopper.com/cameron/mcu-hil-hat). These are snapshots: edits made there are not
   pulled back into the repo.
 - Tidier sheet layout (the generated placement is functional but sparse).

@@ -170,6 +170,8 @@ work on arrival.
     `--with EMMC --without SD`; `--with EMMC` alone is refused; clearance measured on the STEP export.
 - **The SharedCopper edits of 2026-12-15 to 2026-12-18** (25 PCB versions) were SolidWorks sync tests; the footprints and
   drawing counts ended up the same as the 2026-12-10 upload.
+- **Updating a SharedCopper project:** `POST /api/projects/<id>/files` with `files=@x;filename=<path in project>` (try
+  `dryRun=1` first; libraries go under `lib/`). It takes no STEP files, so the custom 3D models only show here.
 - **SharedCopper can't add a board to a project uploaded without one** ("this project has no board (an import
   cannot add one yet)"), so boards go up as new projects.
 
@@ -255,7 +257,7 @@ work on arrival.
 - [ ] User review of the carrier's schematic and interface placement.
 - [x] Initial layouts: outlines, interface parts placed, rest in scratch (`tools/pcbgen`, 2026-12-04).
 - [x] Carrier: sunken RJ45 and transformer, 4 mm module connectors, eMMC option (2026-12-20).
-- [ ] Carrier: upload the new version to SharedCopper.
+- [x] Carrier: new version (`69223c1`) uploaded to SharedCopper; its copy has the same nets, parts, and board (2026-12-20).
 - [ ] Carrier: place the scratch parts and route.
 - [ ] Fit check (try a real CM4 on the 4 mm connectors before a batch order): CM connectors, RJ45, USB-C, microSD, MCU, USB switch and power meter on 55 × 40 mm (likely both sides).
 - [ ] HAT: paused 2026-12-20. Remaining: review, place the scratch parts, route, DRC/DFM.

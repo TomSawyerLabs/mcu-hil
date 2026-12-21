@@ -10,12 +10,12 @@ They were made by [`tools/pcbgen`](../tools/pcbgen/__main__.py) from KiCad's own
 match the schematic the way "Update PCB from Schematic" would. From here the boards are edited in KiCad; to bring
 schematic changes in, use Update PCB from Schematic (F8).
 
-On SharedCopper (private, sign-in needed), board and schematic together, uploaded from `9cc62fd` on 2026-12-10:
+On SharedCopper (private, sign-in needed), board and schematic together (carrier from `69223c1`, 2026-12-20; HAT
+from `9cc62fd`, 2026-12-10):
 [carrier](https://app.sharedcopper.com/cameron/mcu-hil-carrier), [HAT](https://app.sharedcopper.com/cameron/mcu-hil-hat).
 SharedCopper mirrors each project to its own private
 GitHub repo (daily and after each named version): [mcu-hil-carrier-kicad](https://github.com/cinderblock/mcu-hil-carrier-kicad),
 [mcu-hil-hat-kicad](https://github.com/cinderblock/mcu-hil-hat-kicad). Edits made there do not flow back into this repo.
-The carrier there predates the 2026-12-20 changes (microSD on the edge, sunken RJ45, 4 mm module connectors, eMMC).
 
 Checks on the generated boards (kicad-cli 10.0.8; carrier 2026-12-20, HAT 2026-12-04):
 
